@@ -93,7 +93,7 @@ def section(eyebrow, h2, body, intro=None, extra_cls=""):
 def page(key, r):
     cur = ' aria-current="page"'
     nav = "".join(
-        f'<a href="{f}"{cur if k == key else ""}>{name}</a>' for k, f, name in ORDER)
+        f'<a href="{f}"{cur if k == key else ""}>{name}</a>' for k, f, name in ORDER) + '<a href="vragenlijst.html">Rollentest</a>'
     stats = "".join(
         f'<div class="stat"><b>{b}</b><span>{s}</span>{f"<small>{sm}</small>" if sm else ""}</div>'
         for b, s, sm in r["stats"])
@@ -121,7 +121,7 @@ def page(key, r):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <style>
 {tokens(*r['tokens'])}
 </style>
@@ -130,7 +130,7 @@ def page(key, r):
 <header class="hero">
   <svg class="deco" viewBox="0 0 400 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">{r['deco']}</svg>
   <div class="wrap">
-    <nav class="roles" aria-label="Rollen in de aanval">{nav}</nav>
+    <nav class="roles" aria-label="Rollen en rollentest">{nav}</nav>
     <span class="eyebrow">Korfbal · rollen in de aanval</span>
     <h1>De {r['name']}</h1>
     <p class="lead">{r['lead']}</p>
@@ -146,7 +146,8 @@ def page(key, r):
 {watch}
 <section><div class="wrap duo">{r['duo']}</div></section>
 {section("Even checken", f"Zit er een {key} in jou?", f'''<ul class="check" id="check">{checks}</ul>
-<div class="result" aria-live="polite"><b id="score">0 van {n}</b><span id="verdict">Vink hierboven aan wat bij je past.</span></div>''',
+<div class="result" aria-live="polite"><b id="score">0 van {n}</b><span id="verdict">Vink hierboven aan wat bij je past.</span></div>
+<p class="cta">Wil je het preciezer weten? Doe de <a href="vragenlijst.html">rollentest</a> met 31 stellingen.</p>''',
          "Vink aan wat bij je past. Geen test, gewoon om over na te denken.")}
 </main>
 <footer>

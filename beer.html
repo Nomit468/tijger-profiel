@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <style>
 :root { --band: #7A4E26; --on-band: #FFF4E8; --deco: #4E3015; --acc: #8A5A2B; --fill: #8A5A2B; --on-fill: #FFFFFF; --soft: #F1E4D6 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --band: #6B4421; --on-band: #FFF4E8; --deco: #3E2610; --acc: #D9A46B; --fill: #D9A46B; --on-fill: #14201A; --soft: #33251A } }
@@ -19,7 +19,7 @@
 <header class="hero">
   <svg class="deco" viewBox="0 0 400 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><polygon class="d" points="200,30 226,26 290,372 276,376"/><polygon class="d" points="262,22 288,18 352,364 338,368"/><polygon class="d" points="324,30 350,26 414,372 400,376"/></svg>
   <div class="wrap">
-    <nav class="roles" aria-label="Rollen in de aanval"><a href="index.html">Tijger</a><a href="panter.html">Panter</a><a href="wolf.html">Wolf</a><a href="beer.html" aria-current="page">Beer</a></nav>
+    <nav class="roles" aria-label="Rollen en rollentest"><a href="index.html">Tijger</a><a href="panter.html">Panter</a><a href="wolf.html">Wolf</a><a href="beer.html" aria-current="page">Beer</a><a href="vragenlijst.html">Rollentest</a></nav>
     <span class="eyebrow">Korfbal · rollen in de aanval</span>
     <h1>De Beer</h1>
     <p class="lead">De rebounder. De Beer staat onder de korf, vangt de missers en geeft het vak een nieuwe kans.</p>
@@ -34,7 +34,8 @@
 
 <section><div class="wrap duo"><div><span class="eyebrow">Waarom het telt</span><h2>Elke rebound is een nieuwe kans</h2><p>Een gemist schot is pas verloren als de verdediging de bal pakt. Elke rebound die jij wint, is een nieuwe aanval voor je vak.</p></div><div><span class="eyebrow">Je maatje</span><h2>De Wolf</h2><p>Rond de korf spelen de wolf en de beer met elkaar. Samen zoeken jullie de beste aangeefpositie, en soms speelt de wolf jou vrij. <a href="wolf.html">Lees het profiel van de Wolf</a>.</p></div></div></section>
 <section><div class="wrap"><div class="sec-head"><span class="eyebrow">Even checken</span><h2>Zit er een beer in jou?</h2><p>Vink aan wat bij je past. Geen test, gewoon om over na te denken.</p></div><ul class="check" id="check"><li><label for="c1"><input type="checkbox" id="c1"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ik sta graag onder de korf, ook als het druk is.</span></label></li><li><label for="c2"><input type="checkbox" id="c2"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ik zie vroeg waar een schot gaat vallen.</span></label></li><li><label for="c3"><input type="checkbox" id="c3"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ik laat me niet makkelijk wegduwen.</span></label></li><li><label for="c4"><input type="checkbox" id="c4"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ik scoor graag van dichtbij.</span></label></li><li><label for="c5"><input type="checkbox" id="c5"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Een rebound winnen voelt voor mij als een doelpunt.</span></label></li><li><label for="c6"><input type="checkbox" id="c6"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ik kan mijn verdediger uitblokken en tegelijk de bal volgen.</span></label></li><li><label for="c7"><input type="checkbox" id="c7"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ik coach mijn vakgenoten.</span></label></li><li><label for="c8"><input type="checkbox" id="c8"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ik geef nooit op, ook niet bij een achterstand.</span></label></li></ul>
-<div class="result" aria-live="polite"><b id="score">0 van 8</b><span id="verdict">Vink hierboven aan wat bij je past.</span></div></div></section>
+<div class="result" aria-live="polite"><b id="score">0 van 8</b><span id="verdict">Vink hierboven aan wat bij je past.</span></div>
+<p class="cta">Wil je het preciezer weten? Doe de <a href="vragenlijst.html">rollentest</a> met 31 stellingen.</p></div></section>
 </main>
 <footer>
   <div class="wrap">

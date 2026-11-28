@@ -159,6 +159,8 @@ section:last-of-type { border-bottom: 0; }
 .result { margin-top: 18px; padding: 18px; border-radius: 6px; background: var(--ink); color: var(--bg); display: grid; gap: 4px; }
 .result b { font-family: var(--display); font-weight: 400; font-size: 28px; letter-spacing: .02em; text-transform: uppercase; }
 
+.cta { margin-top: 14px; font-size: 15px; }
+
 footer { padding-block: 28px 48px; font-size: 14px; color: var(--muted); }
 footer .wrap { display: grid; gap: 10px; }
 footer p { max-width: 70ch; }
