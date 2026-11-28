@@ -398,9 +398,13 @@ code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radiu
     var ranked = ROLES.slice().sort(function (a, b) { return r.pct[b.k] - r.pct[a.k]; });
     var top = ranked[0], second = ranked[1];
     var hybrid = r.pct[top.k] - r.pct[second.k] < 10;
+    var flat = r.straight || r.spread < 10;
     var t = $('top');
-    t.style.setProperty('--rc', top.color);
-    t.innerHTML = '<span class="eyebrow">' + (hybrid ? 'Je zit tussen twee rollen in' : 'Je lijkt het meest op de') + '</span>'
+    t.style.setProperty('--rc', flat ? 'var(--ink)' : top.color);
+    if (flat) t.innerHTML = '<span class="eyebrow">Geen duidelijk type</span><span class="who">Allrounder</span>'
+      + '<p>Je zes eigenschappen liggen dicht bij elkaar. Neig je ergens naartoe, dan is het de ' + top.name + '.</p>'
+      + '<p><a href="' + top.href + '">Lees het profiel van de ' + top.name + '</a></p>';
+    else t.innerHTML = '<span class="eyebrow">' + (hybrid ? 'Je zit tussen twee rollen in' : 'Je lijkt het meest op de') + '</span>'
       + '<span class="who">' + (hybrid ? top.name + ' / ' + second.name : top.name) + '</span>'
       + '<p>' + top.line + (hybrid ? ' Maar ook: ' + second.line.charAt(0).toLowerCase() + second.line.slice(1) : '') + '</p>'
       + '<p><a href="' + top.href + '">Lees het profiel van de ' + top.name + '</a>'
