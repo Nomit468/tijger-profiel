@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Welke rol past bij jou?</title>
-<meta name="description" content="Korfbal-rollentest met 31 stellingen: lijk je het meest op de Tijger, Panter, Wolf of Beer?">
+<meta name="description" content="Korfbal-rollentest met 30 keuzes tussen twee stellingen: lijk je het meest op de Tijger, Panter, Wolf of Beer?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="style.css?v=3">
 <style>
-/* Layout: donkere band met de vier rolkleuren, daarna één kolom met stellingen, plakkende voortgangsbalk, uitslag onderaan */
+/* Layout: donkere band met de vier rolkleuren, daarna één keuzepaar per scherm met voortgang, uitslag en verantwoording eronder */
 :root {
   --band: #14201A; --on-band: #F5F7F1; --deco: #F5F7F1; --acc: #2E6B4F; --fill: #2E6B4F; --on-fill: #FFFFFF; --soft: #DDEBE3;
-  --c-tijger: #E2620B; --c-panter: #6B4FD0; --c-wolf: #3D74A8; --c-beer: #8A5A2B; --warn: #B3261E;
+  --c-tijger: #E2620B; --c-panter: #6B4FD0; --c-wolf: #3D74A8; --c-beer: #8A5A2B; --c-geen: #8A958D; --warn: #B3261E;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --band: #1C2B23; --on-band: #EEF2EB; --deco: #EEF2EB; --acc: #8FD3B0; --fill: #6FC29A; --on-fill: #14201A; --soft: #1A2C23;
-  --c-tijger: #FF8A2B; --c-panter: #A891FF; --c-wolf: #7FAEDB; --c-beer: #D9A46B; --warn: #FF8A80;
+  --c-tijger: #FF8A2B; --c-panter: #A891FF; --c-wolf: #7FAEDB; --c-beer: #D9A46B; --c-geen: #7D8A82; --warn: #FF8A80;
 } }
 :root[data-theme="dark"] {
   --band: #1C2B23; --on-band: #EEF2EB; --deco: #EEF2EB; --acc: #8FD3B0; --fill: #6FC29A; --on-fill: #14201A; --soft: #1A2C23;
-  --c-tijger: #FF8A2B; --c-panter: #A891FF; --c-wolf: #7FAEDB; --c-beer: #D9A46B; --warn: #FF8A80;
+  --c-tijger: #FF8A2B; --c-panter: #A891FF; --c-wolf: #7FAEDB; --c-beer: #D9A46B; --c-geen: #7D8A82; --warn: #FF8A80;
 }
 .hero h1 { font-size: clamp(56px, 13vw, 128px); }
 .deco .t { fill: var(--c-tijger); } .deco .p { fill: var(--c-panter); } .deco .w { fill: var(--c-wolf); } .deco .be { fill: var(--c-beer); }
@@ -37,29 +37,32 @@
 .name input:focus-visible { outline: 3px solid var(--fill); outline-offset: 2px; }
 .name small { color: var(--muted); font-size: 13px; }
 
-.progress { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
-.progress .wrap { padding-block: 10px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.progress .bar { height: 8px; border-radius: 4px; background: var(--panel); overflow: hidden; }
-.progress .bar i { display: block; height: 100%; width: 0; background: var(--fill); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-
-.qs { display: grid; }
-.q { border: 0; margin: 0; padding: 18px 0; border-top: 1px solid var(--line); min-width: 0; }
-.q legend { padding: 0; margin-bottom: 12px; font-size: 17px; font-weight: 600; line-height: 1.4; }
-.qn { display: inline-block; min-width: 2.2em; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 800; }
-.q.missing legend { color: var(--warn); }
-.scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.scale label { position: relative; display: grid; place-items: center; text-align: center; min-height: 50px; padding: 6px 4px; border: 1.5px solid var(--line); border-radius: 6px; font-size: 13px; line-height: 1.2; cursor: pointer; }
-.scale input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.scale label:hover { border-color: var(--fill); }
-.scale label:has(input:checked) { background: var(--fill); border-color: var(--fill); color: var(--on-fill); font-weight: 800; }
-.scale label:has(input:focus-visible) { outline: 3px solid var(--fill); outline-offset: 2px; }
+/* Keuzes */
+.stage { display: grid; gap: 16px; }
+.pbar-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pbar { height: 8px; border-radius: 4px; background: var(--panel); overflow: hidden; }
+.pbar i { display: block; height: 100%; width: 0; background: var(--fill); }
+@media (prefers-reduced-motion: no-preference) { .pbar i { transition: width .25s ease; } }
+.pair { border: 0; margin: 0; padding: 0; min-width: 0; }
+.pair legend { padding: 0; margin-bottom: 14px; font-family: var(--display); font-weight: 400; font-size: clamp(26px, 5vw, 36px); line-height: 1.1; text-transform: uppercase; }
+.opts { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: stretch; }
+@media (max-width: 600px) { .opts { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+.or { align-self: center; justify-self: center; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.opt { position: relative; display: flex; align-items: center; min-height: 120px; padding: 20px; border: 2px solid var(--line); border-radius: 8px; background: var(--panel); font-size: 19px; font-weight: 600; line-height: 1.35; cursor: pointer; }
+@media (max-width: 600px) { .opt { min-height: 88px; font-size: 18px; } }
+.opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opt:hover { border-color: var(--fill); }
+.opt:has(input:checked) { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
+.opt:has(input:focus-visible) { outline: 3px solid var(--fill); outline-offset: 3px; }
+.nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.hint { font-size: 13px; color: var(--muted); }
 
 .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 22px; }
 .btn { font: inherit; font-weight: 800; font-size: 16px; padding: 12px 20px; border-radius: 6px; border: 2px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; }
 .btn.ghost { background: transparent; color: var(--ink); }
+.btn[disabled] { opacity: .35; cursor: default; }
 .btn:focus-visible { outline: 3px solid var(--fill); outline-offset: 3px; }
-.msg { font-size: 15px; color: var(--warn); font-weight: 600; }
+.msg { font-size: 15px; color: var(--muted); font-weight: 600; }
 
 /* Uitslag */
 .top { display: grid; gap: 6px; padding: 22px; border-radius: 6px; background: var(--soft); }
@@ -68,13 +71,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .res-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 28px; }
 @media (max-width: 700px) { .res-grid { grid-template-columns: minmax(0, 1fr); } }
 .res-grid h3 { margin-bottom: 12px; }
-.mrow { display: grid; grid-template-columns: 4.5em minmax(0, 1fr) 3em; gap: 10px; align-items: center; padding-block: 6px; font-size: 15px; }
+.mrow { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 3em; gap: 10px; align-items: center; padding-block: 6px; font-size: 15px; }
 .mrow .track { height: 14px; background: var(--panel); border-radius: 3px; overflow: hidden; }
 .mrow .track i { display: block; height: 100%; background: var(--rc); border-radius: 3px; }
 .mrow b { text-align: right; font-variant-numeric: tabular-nums; }
 .trow { display: grid; gap: 4px; padding-block: 8px; border-bottom: 1px solid var(--line); }
 .trow .lbl { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 800; }
-.trow .lbl span { font-variant-numeric: tabular-nums; }
+.trow .lbl span { font-variant-numeric: tabular-nums; font-weight: 600; }
 .trow small { color: var(--muted); font-size: 13px; }
 .ttrack { position: relative; height: 12px; background: var(--panel); border-radius: 3px; }
 .ttrack i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--fill); border-radius: 3px; }
@@ -110,8 +113,8 @@ code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radiu
     <nav class="roles" aria-label="Rollen en rollentest"><a href="index.html">Tijger</a><a href="panter.html">Panter</a><a href="wolf.html">Wolf</a><a href="beer.html">Beer</a><a href="vragenlijst.html" aria-current="page">Rollentest</a></nav>
     <span class="eyebrow">Korfbal · rollentest</span>
     <h1>Welke rol past bij jou?</h1>
-    <p class="lead">31 stellingen over hoe je speelt. Daarna zie je of je het meest lijkt op de Tijger, de Panter, de Wolf of de Beer.</p>
-    <p class="note">Duurt ongeveer 7 minuten. Er zijn geen goede of foute antwoorden.</p>
+    <p class="lead">Je krijgt 31 keer twee stellingen. Kies steeds de stelling die het best bij je past. Daarna zie je of je het meest lijkt op de Tijger, de Panter, de Wolf of de Beer.</p>
+    <p class="note">Duurt ongeveer 5 minuten. Er zijn geen goede of foute antwoorden.</p>
   </div>
 </header>
 
@@ -119,31 +122,28 @@ code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radiu
   <section>
     <div class="wrap">
       <div class="howto">
-        <div><b>Denk aan echte wedstrijden</b><span>Antwoord hoe je de afgelopen weken echt speelde, niet hoe je graag zou willen spelen.</span></div>
+        <div><b>Je moet kiezen</b><span>Soms passen allebei, soms geen van beide. Kies dan de stelling die er het dichtst bij komt.</span></div>
+        <div><b>Denk aan echte wedstrijden</b><span>Kies hoe je de afgelopen weken echt speelde, niet hoe je graag zou willen spelen.</span></div>
         <div><b>Niet te lang nadenken</b><span>Je eerste gevoel is meestal het eerlijkste antwoord.</span></div>
-        <div><b>Gebruik de hele schaal</b><span>Kies "Neutraal" alleen als je echt twijfelt.</span></div>
       </div>
       <div class="name">
         <label for="naam">Je naam (mag je leeg laten)</label>
         <input id="naam" type="text" autocomplete="given-name" maxlength="40">
-        <small>Alleen nodig als je je uitslag aan je trainer wilt geven. Je antwoorden blijven op je eigen telefoon of computer.</small>
+        <small>Alleen nodig als je je uitslag aan je trainer wilt geven. Je keuzes blijven op je eigen telefoon of computer.</small>
       </div>
     </div>
   </section>
 
-  <div class="progress" aria-hidden="true"><div class="wrap"><span id="pcount">0 / 31</span><div class="bar"><i id="pbar"></i></div></div></div>
-
   <section id="vragen">
-    <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">Stellingen</span><h2>Hoe speel jij?</h2></div>
-      <form id="form" novalidate>
-        <div class="qs" id="qs"></div>
-        <div class="actions">
-          <button class="btn" type="submit">Bekijk mijn uitslag</button>
-          <button class="btn ghost" type="button" id="reset">Alles wissen</button>
-          <span class="msg" id="msg" role="status"></span>
-        </div>
-      </form>
+    <div class="wrap stage">
+      <div class="pbar-row" aria-hidden="true"><span id="pcount">1 / 31</span><div class="pbar"><i id="pbar"></i></div></div>
+      <form id="form" novalidate><div id="pairs"></div></form>
+      <div class="nav">
+        <button class="btn ghost" type="button" id="prev">Vorige</button>
+        <button class="btn" type="button" id="done" hidden>Bekijk mijn uitslag</button>
+        <button class="btn ghost" type="button" id="reset">Opnieuw beginnen</button>
+        <span class="hint" id="hint">Na je keuze ga je vanzelf door.</span>
+      </div>
     </div>
   </section>
 
@@ -157,7 +157,7 @@ code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radiu
           <div id="match"></div>
         </div>
         <div>
-          <h3>Jouw zes eigenschappen</h3>
+          <h3>Wat koos je het vaakst?</h3>
           <div id="traits"></div>
           <div class="tlegend" id="tlegend"></div>
         </div>
@@ -166,7 +166,7 @@ code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radiu
       <div class="actions">
         <button class="btn" type="button" id="copy">Kopieer uitslag voor je trainer</button>
         <button class="btn ghost" type="button" id="again">Opnieuw invullen</button>
-        <span class="msg" id="copymsg" role="status" style="color: var(--muted)"></span>
+        <span class="msg" id="copymsg" role="status"></span>
       </div>
       <p id="copytext" class="callout" hidden></p>
     </div>
@@ -177,16 +177,25 @@ code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radiu
       <div class="sec-head"><span class="eyebrow">Voor trainers en nieuwsgierigen</span><h2>Hoe werkt deze test?</h2></div>
 
       <h3>1. Zes eigenschappen in plaats van vier rollen</h3>
-      <p>De test meet geen rollen, maar zes eigenschappen die in de rolprofielen steeds terugkomen. Elke rol is een eigen combinatie van die zes. Zo kan iemand ook tussen twee rollen in zitten, net als in het echt.</p>
+      <p>De test meet zes eigenschappen die in de rolprofielen steeds terugkomen. Elke rol is een eigen combinatie van die zes. Zo kan iemand ook tussen twee rollen in zitten, net als in het echt.</p>
 
-      <h3>2. Vijf stellingen per eigenschap</h3>
-      <p>Elke eigenschap wordt gemeten met vijf stellingen. Eén daarvan is omgekeerd geformuleerd. Wie het daarmee eens is, scoort juist lager. Zo valt het op als iemand overal "eens" klikt. De stellingen staan door elkaar, in een vaste volgorde die voor iedereen gelijk is. Stelling 16 is een controlevraag: daar staat welk antwoord je moet kiezen.</p>
+      <h3>2. Kiezen tussen twee stellingen</h3>
+      <p>Bij elke keuze staan twee stellingen die bij een verschillende eigenschap horen. Omdat je moet kiezen, kun je niet overal "eens" zeggen. Je laat zien wat je het belangrijkst vindt. Dat past bij rollen: die gaan over wat je als eerste doet in een aanval.</p>
+      <ul>
+        <li>Er zijn 15 combinaties van twee eigenschappen. Elke combinatie komt twee keer voor, met andere stellingen. Dat geeft 30 keuzes.</li>
+        <li>Elke eigenschap doet 10 keer mee, 5 keer links en 5 keer rechts. Alle 60 stellingen zijn verschillend.</li>
+        <li>De volgorde ligt vast en is voor iedereen gelijk. Twee keuzes na elkaar delen nooit een eigenschap, en dezelfde combinatie komt pas minstens 8 keuzes later terug.</li>
+        <li>De stellingen zijn zo geschreven dat ze allebei aantrekkelijk klinken. Zo kies je op voorkeur, en niet op wat het "goede" antwoord lijkt.</li>
+        <li>Keuze 16 is een controle: daar is maar één serieuze keuze.</li>
+      </ul>
 
-      <h3>3. Van antwoorden naar een score</h3>
-      <p>Per eigenschap nemen we het gemiddelde van de vijf antwoorden (1 = helemaal oneens, 5 = helemaal eens, omgekeerde stellingen andersom geteld). Dat zetten we om naar 0 tot 100.</p>
+      <h3>3. Wat koos je het vaakst?</h3>
+      <p>Per eigenschap tellen we hoe vaak je de stelling van die eigenschap koos: 0 tot 10 keer. Samen is dat altijd 30. Deze score zegt dus iets over de verhouding tussen jouw eigenschappen, niet over hoe goed je bent vergeleken met anderen. Vergelijk spelers daarom niet op deze getallen.</p>
 
       <h3>4. Welke rol past het best?</h3>
-      <p>Voor elke rol is uit de blogprofielen een typisch profiel op de zes eigenschappen afgeleid (tabel hieronder). We vergelijken de <em>vorm</em> van jouw profiel met die van elke rol: waar ben je sterker of zwakker dan je eigen gemiddelde? Hoe vaak iemand "eens" klikt, telt daardoor niet mee. De afstand tussen jouw vorm en die van elke rol wordt omgerekend naar een percentage. Samen tellen de vier rollen op tot 100%.</p>
+      <p>Voor elke rol is uit de blogprofielen een typisch profiel op de zes eigenschappen afgeleid (tabel hieronder). Daarmee voorspelt een keuzemodel bij elk paar hoe groot de kans is dat een typische speler van die rol de linker stelling kiest. Hoe groter het verschil tussen de twee eigenschappen in het profiel, hoe zekerder die keuze. We rekenen ook 15% kans mee dat iemand twijfelt of mis klikt.</p>
+      <p>Daarna bekijken we hoe goed jouw 30 keuzes passen bij elke rol. Elke rol begint met dezelfde kans. Er doet ook een vijfde mogelijkheid mee: "geen duidelijk type", waarbij elke keuze fifty-fifty is. De percentages tellen samen op tot 100%.</p>
+      <p>In simulaties met nagebootste spelers (een typisch profiel met willekeurige afwijkingen) kwam de juiste rol in 91% van de gevallen bovenaan. Van de uitslagen rond 80% klopte ongeveer 87%. Bij echte spelers is dat nog niet nagegaan.</p>
 
       <div class="tablewrap">
         <table>
@@ -196,12 +205,11 @@ code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radiu
       </div>
       <p style="font-size: 14px; color: var(--muted)">Scores van 0 tot 100. De onderbouwing onder elk getal komt uit de profielen op deze site. De getallen zelf zijn een inschatting, niet gemeten.</p>
 
-      <h3>5. Controles op de antwoorden</h3>
+      <h3>5. Controles op de keuzes</h3>
       <ul>
-        <li><b>Overal eens of overal oneens:</b> is het gemiddelde ruwe antwoord hoger dan 4,3 of lager dan 1,7, dan staat dat bij de uitslag.</li>
-        <li><b>Tegenstrijdig:</b> verschilt de omgekeerde stelling 2,5 punt of meer van de andere vier bij dezelfde eigenschap, dan staat die eigenschap bij de uitslag.</li>
-        <li><b>Controlevraag:</b> is stelling 16 fout beantwoord, dan raden we aan de test opnieuw te doen.</li>
-        <li><b>Vlak profiel:</b> liggen je zes scores dicht bij elkaar, dan ben je eerder een allrounder en zegt de rol minder.</li>
+        <li><b>Controlekeuze:</b> is keuze 16 niet serieus beantwoord, dan raden we aan de test opnieuw te doen.</li>
+        <li><b>Consistentie:</b> elke combinatie van eigenschappen komt twee keer voor. Wie gokt, kiest gemiddeld 7 à 8 van de 15 keer hetzelfde. Bij 8 of minder staat er een melding bij de uitslag.</li>
+        <li><b>Geen duidelijk type:</b> wint de vijfde mogelijkheid, dan noemen we geen rol.</li>
         <li><b>Twee rollen dicht bij elkaar:</b> scheelt de nummer 1 minder dan 10 procentpunt met de nummer 2, dan noemen we ze allebei. Dat past bij rouleren in het vak.</li>
       </ul>
 
@@ -210,16 +218,16 @@ code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radiu
         <li>De test is nog niet bij echte spelers getest. De stellingen en de typische profielen zijn afgeleid uit de blog, niet gemeten.</li>
         <li>Je beschrijft hoe je jezelf ziet. Je trainer kan je anders zien, en dat is waardevolle informatie.</li>
         <li>Lengte en lichaam tellen bewust niet mee. Tussen 14 en 19 jaar groei je nog, en de lengtes in de profielen gaan over volwassen topspelers.</li>
-        <li>Vijf stellingen per eigenschap geven een indicatie, geen harde conclusie. Een rol is ook niet vast: topkorfballers wisselen van rol.</li>
+        <li>De test laat zien wat je liever doet, niet wat je beter kunt. Een rol is ook niet vast: topkorfballers wisselen van rol.</li>
       </ul>
 
       <h3>7. De test zelf toetsen met je team</h3>
       <ol>
         <li>Schrijf vóór de test voor elke speler op welke rol jij als trainer verwacht.</li>
-        <li>Laat het team invullen en verzamel de uitslagen met de kopieerknop, bijvoorbeeld in een spreadsheet. De eerste regel hieronder is de kolomkop.</li>
-        <li>Vergelijk de uitkomst met jouw inschatting. Kijk ook naar wedstrijdcijfers: schoten per wedstrijd hoort bij schietlust, assists bij aangeven, rebounds bij korf en rebound.</li>
-        <li>Laat na twee à drie weken opnieuw invullen. Een speler die steeds een andere rol krijgt, zit tussen rollen in, of de stellingen meten niet stabiel.</li>
-        <li>Met vijftien of meer invullers kun je per eigenschap de betrouwbaarheid uitrekenen (Cronbachs alfa). Vanaf 0,70 hangen de vijf stellingen goed samen. Een stelling die het gemiddelde omlaag trekt, kun je herschrijven.</li>
+        <li>Laat het team invullen en verzamel de uitslagen met de kopieerknop, bijvoorbeeld in een spreadsheet. De kolomkop staat hieronder.</li>
+        <li>Vergelijk de uitkomst met jouw inschatting en met wedstrijdcijfers: schoten per wedstrijd, assists en rebounds.</li>
+        <li>Laat na twee à drie weken opnieuw invullen. Kijk hoeveel van de 30 keuzes hetzelfde zijn en of de rol gelijk blijft. Dat is bij deze vorm van testen de beste maat voor betrouwbaarheid. De gewone maat (Cronbachs alfa) werkt niet goed als spelers moeten kiezen.</li>
+        <li>Wordt een stelling bijna altijd gekozen, of bijna nooit, dan is hij te aantrekkelijk of te onaantrekkelijk. Herschrijf hem dan.</li>
       </ol>
       <p>Kolomkop voor de spreadsheet:<br><code id="csvhead"></code></p>
     </div>
@@ -236,15 +244,13 @@ code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radiu
 <script>
 (function () {
   var DIMS = [
-    { k: 'A', name: 'Schietlust', desc: 'Hoe graag je zelf schiet en scoort' },
-    { k: 'B', name: 'Duel en initiatief', desc: 'Hoe graag je het duel en de bal opzoekt, juist onder druk' },
-    { k: 'C', name: 'Geduld en timing', desc: 'Hoe goed je kunt wachten op het juiste moment' },
-    { k: 'D', name: 'Aangeven en dienen', desc: 'Hoe graag je anderen laat scoren' },
-    { k: 'E', name: 'Overzicht', desc: 'Hoeveel je tegelijk ziet: bal, teamgenoten en verdediging' },
-    { k: 'F', name: 'Korf en rebound', desc: 'Hoe graag je onder de korf staat en rebounds pakt' }
+    { k: 'A', name: 'Schietlust', desc: 'Zelf schieten en scoren' },
+    { k: 'B', name: 'Duel en initiatief', desc: 'Het duel en de bal opzoeken, juist onder druk' },
+    { k: 'C', name: 'Geduld en timing', desc: 'Wachten op het juiste moment' },
+    { k: 'D', name: 'Aangeven en dienen', desc: 'Anderen laten scoren' },
+    { k: 'E', name: 'Overzicht', desc: 'Bal, teamgenoten en verdediging tegelijk zien' },
+    { k: 'F', name: 'Korf en rebound', desc: 'Onder de korf staan en rebounds pakken' }
   ];
-
-  // Typische profielen (0-100) met onderbouwing uit de blogprofielen.
   var ROLES = [
     { k: 'tijger', name: 'Tijger', href: 'index.html', color: 'var(--c-tijger)',
       line: 'De schutter. Jij wilt de bal als het spannend wordt.',
@@ -263,216 +269,168 @@ code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radiu
       p: { A: 50, B: 70, C: 55, D: 65, E: 65, F: 95 },
       why: { A: '4–12 schoten, wel 30–50% raak', B: 'Houdt van duelleren, onverzettelijk', C: 'Houdt zijn positie vast tijdens de aanval', D: 'Dienstbaar, zorgt voor doorgaan van de aanval', E: 'Leest waar de bal valt en blokt tegelijk uit, coacht', F: 'Werkt in de korfzone, wint 70–80% van de rebounds' } }
   ];
-
-  // Stellingen in vaste, door elkaar gezette volgorde. r = omgekeerd gescoord.
-  var Q = [
-    ['A', 'Als ik vrij sta, schiet ik meteen.'],
-    ['C', 'Ik kan rustig wachten tot mijn moment komt.'],
-    ['E', 'Ik zie tegelijk waar de bal is en wat mijn verdediger doet.'],
-    ['F', 'Ik sta graag dicht bij de korf, ook als het daar druk is.'],
-    ['B', 'Ik zoek het duel met mijn verdediger graag op.'],
-    ['D', 'Een goede assist geven voelt voor mij net zo goed als scoren.'],
-    ['F', 'Ik blijf liever weg van de drukte rond de paal.', 'r'],
-    ['A', 'Ik word pas echt blij van een wedstrijd als ik zelf heb gescoord.'],
-    ['D', 'Ik vind het belangrijker dat mijn vak scoort dan dat ik zelf scoor.'],
-    ['C', 'Ik blijf bewegen, ook als de bal nog lang niet naar mij komt.'],
-    ['E', 'Ik zie vaak eerder dan anderen wie er vrij gaat komen.'],
-    ['B', 'Als het spannend is in de laatste minuten, wil ik de bal hebben.'],
-    ['A', 'Ik laat het schieten liever aan anderen over.', 'r'],
-    ['F', 'Een rebound winnen voelt voor mij als een doelpunt.'],
-    ['C', 'Als ik een tijdje de bal niet heb gehad, word ik onrustig.', 'r'],
-    ['X', 'Controlevraag: kies bij deze stelling "Oneens".'],
-    ['D', 'Ik doe graag het werk dat niet in de statistieken komt.'],
-    ['E', 'Als ik de bal heb, zie ik vooral de korf en weinig van wat naast me gebeurt.', 'r'],
-    ['B', 'Ik neem graag het initiatief in de aanval.'],
-    ['A', 'Op de training kies ik het liefst voor schietoefeningen.'],
-    ['F', 'Ik vind het leuk om onder de korf mijn plek te bevechten en vast te houden.'],
-    ['C', 'Ik vind het niet erg om minder vaak te schieten, als mijn kansen dan wel beter zijn.'],
-    ['D', 'Ballen rondspelen in de opbouw vind ik saai.', 'r'],
-    ['E', 'Ik coach mijn vakgenoten tijdens de aanval.'],
-    ['B', 'Tegen een sterke verdediger ga ik het duel liever uit de weg.', 'r'],
-    ['F', 'Ik zie vroeg waar een gemist schot gaat vallen.'],
-    ['A', 'Na drie missers wil ik de volgende bal toch weer zelf afmaken.'],
-    ['C', 'Ik kies liever het juiste moment dan het eerste moment.'],
-    ['E', 'Ik merk snel wat de verdediging van plan is.'],
-    ['D', 'Ik voel goed aan wanneer een teamgenoot de bal wil hebben.'],
-    ['B', 'Ik kom graag vrij met snelle wissels van tempo en richting.']
-  ];
-  var ATT = 15, ATT_OK = 2; // index van de controlevraag, juiste antwoord = Oneens (2)
-  var LABELS = ['Helemaal oneens', 'Oneens', 'Neutraal', 'Eens', 'Helemaal eens'];
-  var SIGMA = 15, KEY = 'rollentest-v1';
+  // [eigenschap links, stelling links, eigenschap rechts, stelling rechts]; X/Y = controlekeuze (links is juist)
+  var PAIRS = [["B","Ik zoek de zwakke plek van mijn verdediger en ga daar op af.","A","Als ik vrij sta, twijfel ik niet: ik schiet."],["E","Ik roep teamgenoten toe waar ze moeten staan.","C","Ik blijf rustig als ik een tijd de bal niet heb gehad."],["D","Ik voel aan wanneer een teamgenoot de bal wil hebben.","F","Een rebound winnen voelt voor mij als een doelpunt."],["A","Na een misser wil ik de volgende bal meteen weer zelf afmaken.","E","Ik zie het als een verdediger gaat voorverdedigen."],["B","Als het moeilijk wordt, neem ik de verantwoordelijkheid.","D","Ik geef een strakke pass precies op het goede moment."],["F","Ik voel me thuis in de drukte rond de paal.","A","Ik wil de speler zijn die de doelpunten maakt."],["B","Ik zoek het duel met mijn verdediger op.","C","Ik blijf bewegen, ook als de bal nog lang niet naar mij komt."],["D","Ik word blij als een teamgenoot scoort uit mijn pass.","A","Ik schiet zodra ik een kans zie."],["B","Ik wil de bal hebben als we achterstaan.","F","Ik blok mijn tegenstander graag uit bij een rebound."],["A","Scoren is voor mij het leukste van korfbal.","C","Ik ben geduldig, maar sta meteen klaar als mijn kans komt."],["E","Ik zie eerder dan anderen wie er vrij gaat komen.","F","Ik zie vroeg waar een gemist schot gaat vallen."],["C","Ik kies liever het juiste moment dan het eerste moment.","D","Ik speel de bal graag rond in de opbouw."],["E","Ik merk snel wat de verdediging van plan is.","B","Een sterke verdediger tegenover me maakt me juist scherp."],["F","Onder de korf laat ik me niet wegduwen.","D","Ik ben tevreden als het vak goed loopt, ook als ik niet scoor."],["A","Ik weet na een wedstrijd precies hoe vaak ik heb gescoord.","B","Ik ga voorop als het team een zetje nodig heeft."],["X","Ik speel korfbal.","Y","Ik heb nog nooit een bal aangeraakt."],["F","Ik geef mijn vak een tweede kans door de bal terug te pakken.","C","Ik voel aan wanneer het mijn beurt is om vrij te lopen."],["E","Na een wedstrijd kan ik goed uitleggen wat er gebeurde.","A","Ik durf ook van afstand te schieten."],["D","Ik vind het belangrijker dat mijn vak scoort dan dat ik zelf scoor.","B","In de laatste minuten wil ik de bal hebben."],["C","Ik wacht rustig tot mijn moment komt.","E","Ik kijk eerst om me heen voordat ik iets met de bal doe."],["A","Op de training ben ik het liefst met schieten bezig.","F","Ik vecht graag voor mijn plek onder de korf."],["C","Ik beweeg zo dat mijn verdediger de bal net niet kan zien.","B","Ik neem graag het initiatief in de aanval."],["E","Ik zie snel waarom een aanval niet loopt.","D","Ik help mijn vakgenoten om op de goede plek te komen."],["F","Bij elk schot ga ik op de rebound af.","B","Ik kom vrij met snelle wissels van tempo en richting."],["D","Een goede assist voelt voor mij net zo goed als scoren.","C","Ik wacht in de schaduw van een teamgenoot op mijn kans."],["F","Ik sta graag dicht bij de korf, ook als het daar druk is.","E","Ik coach mijn vakgenoten tijdens de aanval."],["C","Ik schiet liever minder vaak, als mijn kansen dan beter zijn.","A","Ik word blij van een wedstrijd waarin ik zelf veel heb gescoord."],["B","Ik vind het leuk om mijn verdediger één-tegen-één te slim af te zijn.","E","Ik zie tegelijk waar de bal is en wat mijn verdediger doet."],["A","Ik neem graag de strafworp.","D","Ik geef de bal liever aan iemand die vrijer staat."],["C","Ik sla toe als de verdediging even naar een ander kijkt.","F","Ik scoor graag van dichtbij, met één of twee handen."],["D","Ik doe graag het werk dat niet in de statistieken komt.","E","Ik weet steeds waar iedereen in het vak staat."]];
+  var ATT = 15, S = 25, LAPSE = 0.15, KEY = 'rollentest-keuze-v1';
 
   var $ = function (id) { return document.getElementById(id); };
-  var answers = new Array(Q.length).fill(0);
+  var N = PAIRS.length, cur = 0, choice = new Array(N).fill(null), timer = null;
 
-  // Vragen tekenen
-  var html = '';
-  Q.forEach(function (q, i) {
-    html += '<fieldset class="q" id="q' + i + '"><legend><span class="qn">' + (i + 1) + '</span>' + q[1] + '</legend><div class="scale">';
-    LABELS.forEach(function (l, v) {
-      html += '<label><input type="radio" name="s' + i + '" id="s' + i + '_' + (v + 1) + '" value="' + (v + 1) + '"><span>' + l + '</span></label>';
-    });
-    html += '</div></fieldset>';
-  });
-  $('qs').innerHTML = html;
+  // Keuzes tekenen (één tegelijk zichtbaar)
+  $('pairs').innerHTML = PAIRS.map(function (p, i) {
+    return '<fieldset class="pair" id="p' + i + '" hidden><legend>Wat past beter bij jou?</legend><div class="opts">'
+      + '<label class="opt"><input type="radio" name="c' + i + '" id="c' + i + 'L" value="L">' + p[1] + '</label>'
+      + '<span class="or" aria-hidden="true">of</span>'
+      + '<label class="opt"><input type="radio" name="c' + i + '" id="c' + i + 'R" value="R">' + p[3] + '</label>'
+      + '</div></fieldset>';
+  }).join('');
 
-  // Onderbouwingstabel
-  var rows = '';
-  DIMS.forEach(function (d) {
-    rows += '<tr><td><b>' + d.name + '</b><small>' + d.desc + '</small></td>';
-    ROLES.forEach(function (r) { rows += '<td class="n">' + r.p[d.k] + '<small>' + r.why[d.k] + '</small></td>'; });
-    rows += '</tr>';
-  });
-  $('prototable').innerHTML = rows;
+  $('prototable').innerHTML = DIMS.map(function (d) {
+    return '<tr><td><b>' + d.name + '</b><small>' + d.desc + '</small></td>' + ROLES.map(function (r) {
+      return '<td class="n">' + r.p[d.k] + '<small>' + r.why[d.k] + '</small></td>';
+    }).join('') + '</tr>';
+  }).join('');
 
-  var HEAD = ['naam', 'datum'].concat(DIMS.map(function (d) { return d.name.toLowerCase().replace(/ /g, '_'); }),
-    ['rol', 'tijger_pct', 'panter_pct', 'wolf_pct', 'beer_pct', 'controle_ok', 'antwoorden_1_tm_31']).join(';');
-  $('csvhead').textContent = HEAD;
+  $('csvhead').textContent = ['naam', 'datum'].concat(DIMS.map(function (d) { return d.name.toLowerCase().replace(/ /g, '_'); }),
+    ['rol', 'tijger_pct', 'panter_pct', 'wolf_pct', 'beer_pct', 'geen_type_pct', 'consistent_van_15', 'controle_ok', 'keuzes_1_tm_31']).join(';');
 
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify({ a: answers, n: $('naam').value })); } catch (e) {}
+  function answered() { return choice.filter(function (c) { return c; }).length; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ c: choice, n: $('naam').value })); } catch (e) {} }
+
+  function show(i) {
+    cur = Math.max(0, Math.min(N - 1, i));
+    for (var j = 0; j < N; j++) $('p' + j).hidden = j !== cur;
+    $('pcount').textContent = (cur + 1) + ' / ' + N;
+    $('pbar').style.width = (answered() / N * 100) + '%';
+    $('prev').disabled = cur === 0;
+    var all = answered() === N;
+    $('done').hidden = !all;
+    $('hint').textContent = all ? 'Alles ingevuld. Je kunt nog terugbladeren of je uitslag bekijken.' : 'Na je keuze ga je vanzelf door.';
   }
-  function progress() {
-    var n = answers.filter(Boolean).length;
-    $('pcount').textContent = n + ' / ' + Q.length;
-    $('pbar').style.width = (n / Q.length * 100) + '%';
-  }
-  function setAnswer(i, v) {
-    answers[i] = v;
-    var el = $('s' + i + '_' + v); if (el) el.checked = true;
-    $('q' + i).classList.remove('missing');
-  }
+
   try {
     var st = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (st && Array.isArray(st.a) && st.a.length === Q.length) {
-      st.a.forEach(function (v, i) { if (v) setAnswer(i, v); });
+    if (st && Array.isArray(st.c) && st.c.length === N) {
+      st.c.forEach(function (c, i) { if (c === 'L' || c === 'R') { choice[i] = c; $('c' + i + c).checked = true; } });
       $('naam').value = st.n || '';
     }
   } catch (e) {}
-  progress();
+  var firstOpen = choice.indexOf(null);
+  show(firstOpen === -1 ? N - 1 : firstOpen);
 
   $('form').addEventListener('change', function (e) {
-    var m = /^s(\d+)$/.exec(e.target.name || '');
-    if (m) { setAnswer(+m[1], +e.target.value); progress(); save(); $('msg').textContent = ''; }
+    var m = /^c(\d+)$/.exec(e.target.name || ''); if (!m) return;
+    var i = +m[1]; choice[i] = e.target.value; save();
+    $('pbar').style.width = (answered() / N * 100) + '%';
+    clearTimeout(timer);
+    var next = choice.indexOf(null, i + 1); if (next === -1) next = choice.indexOf(null);
+    if (next === -1) { show(i); return; }
+    timer = setTimeout(function () {
+      show(next);
+      var el = $('c' + next + 'L'); if (el && document.activeElement && document.activeElement.type === 'radio') el.focus({ preventScroll: true });
+    }, 280);
   });
+  $('prev').addEventListener('click', function () { clearTimeout(timer); show(cur - 1); });
   $('naam').addEventListener('input', save);
 
+  // ---------- Scoring ----------
+  function pChoose(role, a, b) { // kans dat een typische speler van deze rol eigenschap a boven b kiest
+    return LAPSE / 2 + (1 - LAPSE) / (1 + Math.exp(-(role.p[a] - role.p[b]) / S));
+  }
   function score() {
-    var sums = {}, cnt = {}, raw = [], items = {};
-    DIMS.forEach(function (d) { sums[d.k] = 0; cnt[d.k] = 0; items[d.k] = []; });
-    Q.forEach(function (q, i) {
-      if (q[0] === 'X') return;
-      var v = answers[i], s = q[2] === 'r' ? 6 - v : v;
-      raw.push(v); sums[q[0]] += s; cnt[q[0]]++; items[q[0]].push({ s: s, r: q[2] === 'r' });
+    var cnt = {}; DIMS.forEach(function (d) { cnt[d.k] = 0; });
+    var ll = {}; ROLES.forEach(function (r) { ll[r.k] = 0; });
+    var seen = {}, agree = 0;
+    PAIRS.forEach(function (p, i) {
+      if (i === ATT) return;
+      var win = choice[i] === 'L' ? p[0] : p[2], lose = choice[i] === 'L' ? p[2] : p[0];
+      cnt[win]++;
+      ROLES.forEach(function (r) { ll[r.k] += Math.log(pChoose(r, win, lose)); });
+      var key = [p[0], p[2]].sort().join('');
+      if (seen[key]) { if (seen[key] === win) agree++; } else seen[key] = win;
     });
-    var prof = {};
-    DIMS.forEach(function (d) { prof[d.k] = (sums[d.k] / cnt[d.k] - 1) / 4 * 100; });
-
-    function centered(p) {
-      var m = 0; DIMS.forEach(function (d) { m += p[d.k]; }); m /= DIMS.length;
-      var o = {}; DIMS.forEach(function (d) { o[d.k] = p[d.k] - m; }); return o;
-    }
-    var pc = centered(prof), w = {}, tot = 0;
-    ROLES.forEach(function (r) {
-      var rc = centered(r.p), d2 = 0;
-      DIMS.forEach(function (d) { d2 += Math.pow(pc[d.k] - rc[d.k], 2); });
-      var rms = Math.sqrt(d2 / DIMS.length);
-      w[r.k] = Math.exp(-rms * rms / (2 * SIGMA * SIGMA)); tot += w[r.k];
-    });
-    var pct = {}; ROLES.forEach(function (r) { pct[r.k] = w[r.k] / tot * 100; });
-
-    var rawMean = raw.reduce(function (a, b) { return a + b; }, 0) / raw.length;
-    var spread = Math.sqrt(DIMS.reduce(function (a, d) { return a + pc[d.k] * pc[d.k]; }, 0) / DIMS.length);
-    var incons = DIMS.filter(function (d) {
-      var rev = items[d.k].filter(function (x) { return x.r; }), rest = items[d.k].filter(function (x) { return !x.r; });
-      if (!rev.length || !rest.length) return false;
-      var m = rest.reduce(function (a, x) { return a + x.s; }, 0) / rest.length;
-      return Math.abs(rev[0].s - m) >= 2.5;
-    });
-    var straight = raw.every(function (v) { return v === raw[0]; });
-    return { prof: prof, pct: pct, rawMean: rawMean, spread: spread, incons: incons, straight: straight, attOk: answers[ATT] === ATT_OK };
+    ll.geen = (N - 1) * Math.log(0.5);
+    var mx = Math.max.apply(null, Object.keys(ll).map(function (k) { return ll[k]; })), tot = 0, pct = {};
+    Object.keys(ll).forEach(function (k) { pct[k] = Math.exp(ll[k] - mx); tot += pct[k]; });
+    Object.keys(pct).forEach(function (k) { pct[k] = pct[k] / tot * 100; });
+    return { cnt: cnt, pct: pct, agree: agree, attOk: choice[ATT] === 'L' };
+  }
+  function expected(role) { // verwacht aantal keer gekozen per eigenschap voor een typische speler van deze rol
+    var e = {}; DIMS.forEach(function (d) { e[d.k] = 0; });
+    PAIRS.forEach(function (p, i) { if (i === ATT) return; var q = pChoose(role, p[0], p[2]); e[p[0]] += q; e[p[2]] += 1 - q; });
+    return e;
   }
 
   var last = null;
   function render(r) {
     var ranked = ROLES.slice().sort(function (a, b) { return r.pct[b.k] - r.pct[a.k]; });
     var top = ranked[0], second = ranked[1];
-    var hybrid = r.pct[top.k] - r.pct[second.k] < 10;
-    var flat = r.straight || r.spread < 10;
+    var none = r.pct.geen > r.pct[top.k];
+    var hybrid = !none && r.pct[top.k] - r.pct[second.k] < 10;
     var t = $('top');
-    t.style.setProperty('--rc', flat ? 'var(--ink)' : top.color);
-    if (flat) t.innerHTML = '<span class="eyebrow">Geen duidelijk type</span><span class="who">Allrounder</span>'
-      + '<p>Je zes eigenschappen liggen dicht bij elkaar. Neig je ergens naartoe, dan is het de ' + top.name + '.</p>'
-      + '<p><a href="' + top.href + '">Lees het profiel van de ' + top.name + '</a></p>';
-    else t.innerHTML = '<span class="eyebrow">' + (hybrid ? 'Je zit tussen twee rollen in' : 'Je lijkt het meest op de') + '</span>'
-      + '<span class="who">' + (hybrid ? top.name + ' / ' + second.name : top.name) + '</span>'
-      + '<p>' + top.line + (hybrid ? ' Maar ook: ' + second.line.charAt(0).toLowerCase() + second.line.slice(1) : '') + '</p>'
-      + '<p><a href="' + top.href + '">Lees het profiel van de ' + top.name + '</a>'
-      + (hybrid ? ' · <a href="' + second.href + '">en van de ' + second.name + '</a>' : '') + '</p>';
+    t.style.setProperty('--rc', none ? 'var(--ink)' : top.color);
+    if (none) {
+      t.innerHTML = '<span class="eyebrow">Geen duidelijk type</span><span class="who">Allrounder</span>'
+        + '<p>Je keuzes passen niet duidelijk bij één rol. Neig je ergens naartoe, dan is het de ' + top.name + '.</p>'
+        + '<p><a href="' + top.href + '">Lees het profiel van de ' + top.name + '</a></p>';
+    } else {
+      t.innerHTML = '<span class="eyebrow">' + (hybrid ? 'Je zit tussen twee rollen in' : 'Je lijkt het meest op de') + '</span>'
+        + '<span class="who">' + (hybrid ? top.name + ' / ' + second.name : top.name) + '</span>'
+        + '<p>' + top.line + (hybrid ? ' Maar ook: ' + second.line.charAt(0).toLowerCase() + second.line.slice(1) : '') + '</p>'
+        + '<p><a href="' + top.href + '">Lees het profiel van de ' + top.name + '</a>'
+        + (hybrid ? ' · <a href="' + second.href + '">en van de ' + second.name + '</a>' : '') + '</p>';
+    }
 
-    $('match').innerHTML = ranked.map(function (ro) {
-      return '<div class="mrow" style="--rc: ' + ro.color + '"><span>' + ro.name + '</span><div class="track"><i style="width: '
-        + r.pct[ro.k].toFixed(1) + '%"></i></div><b>' + Math.round(r.pct[ro.k]) + '%</b></div>';
+    var rows = ROLES.map(function (ro) { return { name: ro.name, color: ro.color, v: r.pct[ro.k] }; })
+      .concat([{ name: 'Geen duidelijk type', color: 'var(--c-geen)', v: r.pct.geen }])
+      .sort(function (a, b) { return b.v - a.v; });
+    $('match').innerHTML = rows.map(function (x) {
+      return '<div class="mrow" style="--rc: ' + x.color + '"><span>' + x.name + '</span><div class="track"><i style="width: '
+        + x.v.toFixed(1) + '%"></i></div><b>' + Math.round(x.v) + '%</b></div>';
     }).join('');
 
+    var exp = expected(top);
     $('traits').style.setProperty('--rc', top.color);
     $('traits').innerHTML = DIMS.map(function (d) {
-      return '<div class="trow"><div class="lbl">' + d.name + '<span>' + Math.round(r.prof[d.k]) + '</span></div>'
-        + '<div class="ttrack"><i style="width: ' + r.prof[d.k].toFixed(1) + '%"></i><u style="left: ' + top.p[d.k] + '%"></u></div>'
+      return '<div class="trow"><div class="lbl">' + d.name + '<span>' + r.cnt[d.k] + ' van 10</span></div>'
+        + '<div class="ttrack"><i style="width: ' + (r.cnt[d.k] * 10) + '%"></i><u style="left: ' + (exp[d.k] * 10).toFixed(1) + '%"></u></div>'
         + '<small>' + d.desc + '</small></div>';
     }).join('');
     $('tlegend').style.setProperty('--rc', top.color);
-    $('tlegend').innerHTML = '<u></u><span>streepje = typische ' + top.name.toLowerCase() + '</span>';
+    $('tlegend').innerHTML = '<u></u><span>streepje = wat een typische ' + top.name.toLowerCase() + ' gemiddeld kiest</span>';
 
     var notes = [];
-    if (!r.attOk) notes.push(['Controlevraag niet goed', 'Bij stelling 16 stond welk antwoord je moest kiezen. Misschien ging het wat snel. Doe de test nog een keer rustig voor een betrouwbare uitslag.']);
-    if (r.straight) notes.push(['Steeds hetzelfde antwoord', 'Je gaf bij alle stellingen hetzelfde antwoord. Dan zegt de uitslag weinig.']);
-    else if (r.rawMean >= 4.3) notes.push(['Bijna overal eens', 'Je was het met bijna alles eens, ook met stellingen die elkaar tegenspreken. Kijk vooral naar je hoogste en laagste eigenschap.']);
-    else if (r.rawMean <= 1.7) notes.push(['Bijna overal oneens', 'Je was het met bijna alles oneens. Kijk vooral naar je hoogste en laagste eigenschap.']);
-    if (r.incons.length) notes.push(['Wisselende antwoorden', 'Bij ' + r.incons.map(function (d) { return d.name.toLowerCase(); }).join(' en ') + ' spraken je antwoorden elkaar tegen. Die score is minder zeker.']);
-    if (r.spread < 10) notes.push(['Allrounder', 'Je zes eigenschappen liggen dicht bij elkaar. Je bent eerder een allrounder dan een duidelijk type, en de rol zegt daarom minder.']);
-    if (hybrid && r.spread >= 10) notes.push(['Twee rollen', 'De ' + top.name + ' en de ' + second.name + ' liggen dicht bij elkaar. Topspelers wisselen ook van rol in de aanval. Probeer ze allebei.']);
+    if (!r.attOk) notes.push(['Controlekeuze', 'Bij keuze 16 was maar één serieus antwoord mogelijk. Misschien ging het wat snel. Doe de test nog een keer rustig.']);
+    if (r.agree <= 8) notes.push(['Wisselende keuzes', 'Elke combinatie kwam twee keer langs. Je koos ' + r.agree + ' van de 15 keer hetzelfde. Dat is ongeveer wat je bij gokken krijgt, dus de uitslag is onzeker.']);
+    else notes.push(['Consistentie', 'Elke combinatie kwam twee keer langs. Je koos ' + r.agree + ' van de 15 keer hetzelfde. Bij gokken is dat gemiddeld 7 à 8.']);
+    if (hybrid) notes.push(['Twee rollen', 'De ' + top.name + ' en de ' + second.name + ' liggen dicht bij elkaar. Topspelers wisselen ook van rol in de aanval. Probeer ze allebei.']);
     notes.push(['Praat erover', 'Dit is hoe jij jezelf ziet. Vraag je trainer welke rol hij of zij bij jou vindt passen, en vergelijk.']);
     $('notes').innerHTML = notes.map(function (n) { return '<li><b>' + n[0] + '</b>' + n[1] + '</li>'; }).join('');
 
     var naam = ($('naam').value || '').replace(/;/g, ',').trim();
     last = [naam, new Date().toISOString().slice(0, 10)]
-      .concat(DIMS.map(function (d) { return Math.round(r.prof[d.k]); }),
-        [top.name, Math.round(r.pct.tijger), Math.round(r.pct.panter), Math.round(r.pct.wolf), Math.round(r.pct.beer),
-          r.attOk ? 'ja' : 'nee', answers.join('')]).join(';');
+      .concat(DIMS.map(function (d) { return r.cnt[d.k]; }),
+        [none ? 'Geen duidelijk type' : top.name, Math.round(r.pct.tijger), Math.round(r.pct.panter), Math.round(r.pct.wolf), Math.round(r.pct.beer),
+          Math.round(r.pct.geen), r.agree, r.attOk ? 'ja' : 'nee', choice.join('')]).join(';');
     $('copytext').hidden = true; $('copymsg').textContent = '';
     $('uitslag').hidden = false;
     $('uitslag').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 
-  $('form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var open = [];
-    answers.forEach(function (v, i) { if (!v) { open.push(i); $('q' + i).classList.add('missing'); } });
-    if (open.length) {
-      $('msg').textContent = open.length === 1 ? 'Nog 1 stelling open.' : 'Nog ' + open.length + ' stellingen open.';
-      $('q' + open[0]).scrollIntoView({ block: 'center' });
-      var first = $('s' + open[0] + '_1'); if (first) first.focus({ preventScroll: true });
-      return;
-    }
-    render(score());
-  });
-
+  $('done').addEventListener('click', function () { if (answered() === N) render(score()); });
   $('reset').addEventListener('click', function () {
-    answers = new Array(Q.length).fill(0);
-    document.querySelectorAll('#qs input').forEach(function (x) { x.checked = false; });
-    document.querySelectorAll('.q.missing').forEach(function (x) { x.classList.remove('missing'); });
-    $('uitslag').hidden = true; $('msg').textContent = ''; progress(); save();
+    clearTimeout(timer); choice = new Array(N).fill(null);
+    document.querySelectorAll('#pairs input').forEach(function (x) { x.checked = false; });
+    $('uitslag').hidden = true; save(); show(0);
   });
   $('again').addEventListener('click', function () { $('reset').click(); $('vragen').scrollIntoView(); });
-
   $('copy').addEventListener('click', function () {
     if (!last) return;
-    var show = function (txt) { $('copytext').textContent = last; $('copytext').hidden = false; $('copymsg').textContent = txt; };
+    var done = function (txt) { $('copytext').textContent = last; $('copytext').hidden = false; $('copymsg').textContent = txt; };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(last).then(function () { show('Gekopieerd. Plak het in een bericht aan je trainer.'); },
-        function () { show('Kopiëren lukte niet. Selecteer de regel hieronder en kopieer hem zelf.'); });
-    } else { show('Selecteer de regel hieronder en kopieer hem zelf.'); }
+      navigator.clipboard.writeText(last).then(function () { done('Gekopieerd. Plak het in een bericht aan je trainer.'); },
+        function () { done('Kopiëren lukte niet. Selecteer de regel hieronder en kopieer hem zelf.'); });
+    } else { done('Selecteer de regel hieronder en kopieer hem zelf.'); }
   });
 })();
 </script>

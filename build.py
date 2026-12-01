@@ -147,7 +147,7 @@ def page(key, r):
 <section><div class="wrap duo">{r['duo']}</div></section>
 {section("Even checken", f"Zit er een {key} in jou?", f'''<ul class="check" id="check">{checks}</ul>
 <div class="result" aria-live="polite"><b id="score">0 van {n}</b><span id="verdict">Vink hierboven aan wat bij je past.</span></div>
-<p class="cta">Wil je het preciezer weten? Doe de <a href="vragenlijst.html">rollentest</a> met 31 stellingen.</p>''',
+<p class="cta">Wil je het preciezer weten? Doe de <a href="vragenlijst.html">rollentest</a>: 31 keer kiezen tussen twee stellingen.</p>''',
          "Vink aan wat bij je past. Geen test, gewoon om over na te denken.")}
 </main>
 <footer>
