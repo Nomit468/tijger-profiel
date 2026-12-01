@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Welke rol past bij jou?</title>
-<meta name="description" content="Korfbal-rollentest met 30 keuzes tussen twee stellingen: lijk je het meest op de Tijger, Panter, Wolf of Beer?">
+<meta name="description" content="Korfbal-rollentest met 30 keuzes tussen twee stellingen: lijk je het meest op de spits, schaduwspits, verbinder of rebounder?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <style>
 /* Layout: donkere band met de vier rolkleuren, daarna één keuzepaar per scherm met voortgang, uitslag en verantwoording eronder */
 :root {
@@ -110,10 +110,10 @@ code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radiu
     <polygon class="be" points="400,0 440,0 380,400 340,400"/>
   </svg>
   <div class="wrap">
-    <nav class="roles" aria-label="Rollen en rollentest"><a href="index.html">Tijger</a><a href="panter.html">Panter</a><a href="wolf.html">Wolf</a><a href="beer.html">Beer</a><a href="vragenlijst.html" aria-current="page">Rollentest</a></nav>
+    <nav class="roles" aria-label="Rollen en rollentest"><a href="index.html">Spits</a><a href="panter.html">Schaduwspits</a><a href="wolf.html">Verbinder</a><a href="beer.html">Rebounder</a><a href="vragenlijst.html" aria-current="page">Rollentest</a></nav>
     <span class="eyebrow">Korfbal · rollentest</span>
     <h1>Welke rol past bij jou?</h1>
-    <p class="lead">Je krijgt 31 keer twee stellingen. Kies steeds de stelling die het best bij je past. Daarna zie je of je het meest lijkt op de Tijger, de Panter, de Wolf of de Beer.</p>
+    <p class="lead">Je krijgt 31 keer twee stellingen. Kies steeds de stelling die het best bij je past. Daarna zie je of je het meest lijkt op de spits, de schaduwspits, de verbinder of de rebounder.</p>
     <p class="note">Duurt ongeveer 5 minuten. Er zijn geen goede of foute antwoorden.</p>
   </div>
 </header>
@@ -199,7 +199,7 @@ code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radiu
 
       <div class="tablewrap">
         <table>
-          <thead><tr><th>Eigenschap</th><th>Tijger</th><th>Panter</th><th>Wolf</th><th>Beer</th></tr></thead>
+          <thead><tr><th>Eigenschap</th><th>Spits</th><th>Schaduwspits</th><th>Verbinder</th><th>Rebounder</th></tr></thead>
           <tbody id="prototable"></tbody>
         </table>
       </div>
@@ -237,7 +237,7 @@ code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radiu
 <footer>
   <div class="wrap">
     <p>Gebaseerd op de rolprofielen van de blog Korfball Advisor (2009–2011), herschreven voor spelers van 14 tot 19 jaar. De stellingen, de typische profielen en de berekening zijn een eigen uitwerking en nog niet wetenschappelijk getoetst.</p>
-    <p>Rolprofielen: <a href="index.html">Tijger</a> · <a href="panter.html">Panter</a> · <a href="wolf.html">Wolf</a> · <a href="beer.html">Beer</a></p>
+    <p>Rolprofielen: <a href="index.html">Spits</a> · <a href="panter.html">Schaduwspits</a> · <a href="wolf.html">Verbinder</a> · <a href="beer.html">Rebounder</a></p>
   </div>
 </footer>
 
@@ -252,20 +252,20 @@ code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radiu
     { k: 'F', name: 'Korf en rebound', desc: 'Onder de korf staan en rebounds pakken' }
   ];
   var ROLES = [
-    { k: 'tijger', name: 'Tijger', href: 'index.html', color: 'var(--c-tijger)',
-      line: 'De schutter. Jij wilt de bal als het spannend wordt.',
+    { k: 'tijger', name: 'Spits', href: 'index.html', color: 'var(--c-tijger)',
+      line: 'Jij bent de schutter en wilt de bal als het spannend wordt.',
       p: { A: 95, B: 95, C: 20, D: 15, E: 20, F: 20 },
       why: { A: '20–30 schoten per wedstrijd', B: 'Ontloopt nooit het duel, wil de bal onder druk', C: 'Grijpt elk moment zonder aarzelen', D: 'Let weinig op kansen van anderen, dubbelt niet snel', E: 'Trechtervisie: kijkt vooral naar voren', F: 'Schiet vooral van afstand' } },
-    { k: 'panter', name: 'Panter', href: 'panter.html', color: 'var(--c-panter)',
-      line: 'De schaduwspits. Jij wacht op je moment en slaat dan toe.',
+    { k: 'panter', name: 'Schaduwspits', href: 'panter.html', color: 'var(--c-panter)',
+      line: 'Jij wacht op je moment en slaat dan toe.',
       p: { A: 75, B: 45, C: 90, D: 60, E: 75, F: 25 },
-      why: { A: '10–18 schoten per wedstrijd, 20–30% raak', B: 'Minder sterk in het duel, profiteert van de druk van de Tijger', C: 'Speelt het tweede tempo, kan geduldig wachten', D: 'Goede passer, dienstbaar aan het team', E: 'Split vision: Tijger en eigen verdediger tegelijk', F: 'Werkt rond 6–8 m van de paal' } },
-    { k: 'wolf', name: 'Wolf', href: 'wolf.html', color: 'var(--c-wolf)',
-      line: 'De aangever. Jij zorgt dat de anderen kunnen scoren.',
+      why: { A: '10–18 schoten per wedstrijd, 20–30% raak', B: 'Minder sterk in het duel, profiteert van de druk van de spits', C: 'Speelt het tweede tempo, kan geduldig wachten', D: 'Goede passer, dienstbaar aan het team', E: 'Split vision: spits en eigen verdediger tegelijk', F: 'Werkt rond 6–8 m van de paal' } },
+    { k: 'wolf', name: 'Verbinder', href: 'wolf.html', color: 'var(--c-wolf)',
+      line: 'Jij houdt de bal aan de gang en zorgt dat de anderen kunnen scoren.',
       p: { A: 40, B: 60, C: 70, D: 95, E: 95, F: 50 },
-      why: { A: '5–10 schoten per wedstrijd', B: 'Houdt van duelleren, strijdlustig', C: 'Kiest het moment om naar de aangeefpositie te gaan', D: 'Meest sociale rol, voedt Tijger en Panter', E: 'Leest Tijger en Panter tegelijk en coacht ze', F: 'Werkt op 4–6 m rond de korf, samen met de Beer' } },
-    { k: 'beer', name: 'Beer', href: 'beer.html', color: 'var(--c-beer)',
-      line: 'De rebounder. Jij staat onder de korf en geeft je vak een nieuwe kans.',
+      why: { A: '5–10 schoten per wedstrijd', B: 'Houdt van duelleren, strijdlustig', C: 'Kiest het moment om naar de aangeefpositie te gaan', D: 'Meest sociale rol, voedt spits en schaduwspits', E: 'Leest spits en schaduwspits tegelijk en coacht ze', F: 'Werkt op 4–6 m rond de korf, samen met de rebounder' } },
+    { k: 'beer', name: 'Rebounder', href: 'beer.html', color: 'var(--c-beer)',
+      line: 'Jij staat onder de korf en geeft je vak een nieuwe kans.',
       p: { A: 50, B: 70, C: 55, D: 65, E: 65, F: 95 },
       why: { A: '4–12 schoten, wel 30–50% raak', B: 'Houdt van duelleren, onverzettelijk', C: 'Houdt zijn positie vast tijdens de aanval', D: 'Dienstbaar, zorgt voor doorgaan van de aanval', E: 'Leest waar de bal valt en blokt tegelijk uit, coacht', F: 'Werkt in de korfzone, wint 70–80% van de rebounds' } }
   ];
@@ -292,7 +292,7 @@ code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radiu
   }).join('');
 
   $('csvhead').textContent = ['naam', 'datum'].concat(DIMS.map(function (d) { return d.name.toLowerCase().replace(/ /g, '_'); }),
-    ['rol', 'tijger_pct', 'panter_pct', 'wolf_pct', 'beer_pct', 'geen_type_pct', 'consistent_van_15', 'controle_ok', 'keuzes_1_tm_31']).join(';');
+    ['rol', 'spits_pct', 'schaduwspits_pct', 'verbinder_pct', 'rebounder_pct', 'geen_type_pct', 'consistent_van_15', 'controle_ok', 'keuzes_1_tm_31']).join(';');
 
   function answered() { return choice.filter(function (c) { return c; }).length; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ c: choice, n: $('naam').value })); } catch (e) {} }
@@ -371,14 +371,14 @@ code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radiu
     t.style.setProperty('--rc', none ? 'var(--ink)' : top.color);
     if (none) {
       t.innerHTML = '<span class="eyebrow">Geen duidelijk type</span><span class="who">Allrounder</span>'
-        + '<p>Je keuzes passen niet duidelijk bij één rol. Neig je ergens naartoe, dan is het de ' + top.name + '.</p>'
-        + '<p><a href="' + top.href + '">Lees het profiel van de ' + top.name + '</a></p>';
+        + '<p>Je keuzes passen niet duidelijk bij één rol. Neig je ergens naartoe, dan is het de ' + top.name.toLowerCase() + '.</p>'
+        + '<p><a href="' + top.href + '">Lees het profiel van de ' + top.name.toLowerCase() + '</a></p>';
     } else {
       t.innerHTML = '<span class="eyebrow">' + (hybrid ? 'Je zit tussen twee rollen in' : 'Je lijkt het meest op de') + '</span>'
         + '<span class="who">' + (hybrid ? top.name + ' / ' + second.name : top.name) + '</span>'
         + '<p>' + top.line + (hybrid ? ' Maar ook: ' + second.line.charAt(0).toLowerCase() + second.line.slice(1) : '') + '</p>'
-        + '<p><a href="' + top.href + '">Lees het profiel van de ' + top.name + '</a>'
-        + (hybrid ? ' · <a href="' + second.href + '">en van de ' + second.name + '</a>' : '') + '</p>';
+        + '<p><a href="' + top.href + '">Lees het profiel van de ' + top.name.toLowerCase() + '</a>'
+        + (hybrid ? ' · <a href="' + second.href + '">en van de ' + second.name.toLowerCase() + '</a>' : '') + '</p>';
     }
 
     var rows = ROLES.map(function (ro) { return { name: ro.name, color: ro.color, v: r.pct[ro.k] }; })
@@ -403,7 +403,7 @@ code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radiu
     if (!r.attOk) notes.push(['Controlekeuze', 'Bij keuze 16 was maar één serieus antwoord mogelijk. Misschien ging het wat snel. Doe de test nog een keer rustig.']);
     if (r.agree <= 8) notes.push(['Wisselende keuzes', 'Elke combinatie kwam twee keer langs. Je koos ' + r.agree + ' van de 15 keer hetzelfde. Dat is ongeveer wat je bij gokken krijgt, dus de uitslag is onzeker.']);
     else notes.push(['Consistentie', 'Elke combinatie kwam twee keer langs. Je koos ' + r.agree + ' van de 15 keer hetzelfde. Bij gokken is dat gemiddeld 7 à 8.']);
-    if (hybrid) notes.push(['Twee rollen', 'De ' + top.name + ' en de ' + second.name + ' liggen dicht bij elkaar. Topspelers wisselen ook van rol in de aanval. Probeer ze allebei.']);
+    if (hybrid) notes.push(['Twee rollen', 'De ' + top.name.toLowerCase() + ' en de ' + second.name.toLowerCase() + ' liggen dicht bij elkaar. Topspelers wisselen ook van rol in de aanval. Probeer ze allebei.']);
     notes.push(['Praat erover', 'Dit is hoe jij jezelf ziet. Vraag je trainer welke rol hij of zij bij jou vindt passen, en vergelijk.']);
     $('notes').innerHTML = notes.map(function (n) { return '<li><b>' + n[0] + '</b>' + n[1] + '</li>'; }).join('');
 

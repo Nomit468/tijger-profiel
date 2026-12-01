@@ -1,4 +1,4 @@
-"""Bouwt de vier rolprofielen (Tijger, Panter, Wolf, Beer) als losse HTML-pagina's.
+"""Bouwt de vier rolprofielen (Spits, Schaduwspits, Verbinder, Rebounder) als losse HTML-pagina's.
 
 Draaien: python3 build.py  -> schrijft index.html, panter.html, wolf.html, beer.html
 Bron: korfballadvisor.blogspot.com (profielen uit 2009-2011).
@@ -7,8 +7,8 @@ import pathlib
 
 OUT = pathlib.Path(__file__).parent
 
-ORDER = [("tijger", "index.html", "Tijger"), ("panter", "panter.html", "Panter"),
-         ("wolf", "wolf.html", "Wolf"), ("beer", "beer.html", "Beer")]
+ORDER = [("tijger", "index.html", "Spits"), ("panter", "panter.html", "Schaduwspits"),
+         ("wolf", "wolf.html", "Verbinder"), ("beer", "beer.html", "Rebounder")]
 LINK = {k: f for k, f, _ in ORDER}
 
 CHECK_SVG = ('<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" '
@@ -91,6 +91,7 @@ def section(eyebrow, h2, body, intro=None, extra_cls=""):
 
 
 def page(key, r):
+    ln = r['name'].lower()
     cur = ' aria-current="page"'
     nav = "".join(
         f'<a href="{f}"{cur if k == key else ""}>{name}</a>' for k, f, name in ORDER) + '<a href="vragenlijst.html">Rollentest</a>'
@@ -104,7 +105,7 @@ def page(key, r):
     watch = ""
     if r.get("watch"):
         lis = "".join(f'<li><h3>{h}</h3><p>{p}</p><p class="tip"><b>Tip:</b> {t}</p></li>' for h, p, t in r["watch"])
-        watch = section("Eerlijk is eerlijk", f"Waar een {key} op moet letten", f'<ul class="watch">{lis}</ul>',
+        watch = section("Eerlijk is eerlijk", f"Waar een {ln} op moet letten", f'<ul class="watch">{lis}</ul>',
                         "Elk type heeft valkuilen. Deze komen uit het profiel zelf. De tips zijn een aanvulling.")
     sources = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a> ({d})</li>' for t, u, d in r["sources"])
     others = " · ".join(f'<a href="{f}">{n}</a>' for k, f, n in ORDER if k != key)
@@ -121,9 +122,10 @@ def page(key, r):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <style>
 {tokens(*r['tokens'])}
+{r.get('h1css', '')}
 </style>
 </head>
 <body>
@@ -139,20 +141,20 @@ def page(key, r):
 </header>
 <main>
 {section("In cijfers", r['stats_h2'], f'<div class="stats">{stats}</div><div class="feature">{r["feature"]}</div>')}
-{section("Op het veld", f"Wat een {key} doet", f'<div class="grid">{items(r["skills"])}</div>')}
-{section("In je hoofd", f"Hoe een {key} denkt", f'<div class="grid">{items(r["mind"])}</div>', r['mind_intro'])}
-{section("Het lijf", f"Hoe hoog een top-{key} reikt",
+{section("Op het veld", f"Wat een {ln} doet", f'<div class="grid">{items(r["skills"])}</div>')}
+{section("In je hoofd", f"Hoe een {ln} denkt", f'<div class="grid">{items(r["mind"])}</div>', r['mind_intro'])}
+{section("Het lijf", f"Hoe hoog een top-{ln} reikt",
          f'<div class="body-wrap">{ruler(*r["ruler"])}<div><dl class="facts">{facts}</dl><p class="callout">{r["callout"]}</p></div></div>')}
 {watch}
 <section><div class="wrap duo">{r['duo']}</div></section>
-{section("Even checken", f"Zit er een {key} in jou?", f'''<ul class="check" id="check">{checks}</ul>
+{section("Even checken", f"Zit er een {ln} in jou?", f'''<ul class="check" id="check">{checks}</ul>
 <div class="result" aria-live="polite"><b id="score">0 van {n}</b><span id="verdict">Vink hierboven aan wat bij je past.</span></div>
 <p class="cta">Wil je het preciezer weten? Doe de <a href="vragenlijst.html">rollentest</a>: 31 keer kiezen tussen twee stellingen.</p>''',
          "Vink aan wat bij je past. Geen test, gewoon om over na te denken.")}
 </main>
 <footer>
   <div class="wrap">
-    <p>Bron: de blog Korfball Advisor. De profielen zijn gebaseerd op topspelers van het Nederlands team van toen en herschreven voor spelers van 14 tot 19 jaar. Tips en de check zijn toegevoegd.</p>
+    <p>Bron: de blog Korfball Advisor. De profielen zijn gebaseerd op topspelers van het Nederlands team van toen en herschreven voor spelers van 14 tot 19 jaar. Tips en de check zijn toegevoegd. In de blog heten de rollen Tijger, Panter, Wolf en Beer.</p>
     <ul>{sources}</ul>
     <p>Andere rollen: {others}</p>
   </div>
@@ -187,8 +189,8 @@ GROW = "Dit zijn maten van volwassen topspelers. Jij groeit nog. Kijk dus vooral
 ROLES = {}
 
 ROLES["tijger"] = dict(
-    name="Tijger",
-    meta="Het korfbalprofiel van de Tijger, herschreven voor spelers van 14 tot 19 jaar.",
+    name="Spits",
+    meta="Het korfbalprofiel van de spits, herschreven voor spelers van 14 tot 19 jaar.",
     tokens=(dict(band="#E2620B", **{"on-band": "#14201A"}, deco="#14201A", acc="#B84D06", fill="#E2620B",
                  **{"on-fill": "#14201A"}, soft="#FBE3D2"),
             dict(band="#FF8A2B", **{"on-band": "#14201A"}, deco="#14201A", acc="#FF9A45", fill="#FF8A2B",
@@ -196,13 +198,13 @@ ROLES["tijger"] = dict(
     deco=('<polygon class="d" points="400,10 150,46 400,70"/><polygon class="d" points="400,105 210,128 400,150"/>'
           '<polygon class="d" points="400,185 120,224 400,252"/><polygon class="d" points="400,286 230,306 400,326"/>'
           '<polygon class="d" points="400,352 170,384 400,400"/><polygon class="d" points="290,0 250,0 330,40"/>'),
-    lead="De schutter van het team. Als het spannend wordt, wil de tijger de bal. In de opstelling is dit de hoofdrol.",
-    stats_h2="Een tijger in één wedstrijd",
+    lead="De schutter van het team. Als het spannend wordt, wil de spits de bal. In de opstelling is dit de hoofdrol.",
+    stats_h2="Een spits in één wedstrijd",
     stats=[("20–30", "schoten per wedstrijd", None), ("20–30%", "daarvan gaat erin", None),
            ("4–6", "doelpunten uit het spel", "7–8 met vrije ballen en strafworpen erbij"),
            ("3–6 m", "van de paal", "Sta je hier vrij, dan schiet je. Altijd.")],
-    feature=('<div class="miss"><div><h3>Missen hoort erbij</h3><p>Een top-tijger mist ongeveer drie van de vier schoten. '
-             'Toch blijft een tijger schieten. Wie niet schiet, scoort ook niet. Een misser is voor een tijger geen reden '
+    feature=('<div class="miss"><div><h3>Missen hoort erbij</h3><p>Een top-spits mist ongeveer drie van de vier schoten. '
+             'Toch blijft een spits schieten. Wie niet schiet, scoort ook niet. Een misser is voor een spits geen reden '
              'om het de volgende keer niet te proberen.</p></div><div><div class="dots" role="img" aria-label="25 schoten, waarvan 6 raak">'
              + "".join(f'<span class="dot{" hit" if i in (2, 7, 11, 16, 19, 23) else ""}"></span>' for i in range(25))
              + '</div><div class="legend"><span><i class="h"></i>raak</span><span><i class="m"></i>mis</span><span>25 schoten</span></div></div></div>'),
@@ -211,8 +213,8 @@ ROLES["tijger"] = dict(
         ("Techniek", "Schieten vanaf hoofdhoogte", "Je zet het schot in op hoofdhoogte. Daardoor kan je verdediger het lastig blokken of de bal van richting laten veranderen."),
         ("Duel", "Winnen van je Guard", "Je wisselt steeds van tempo en richting. Ben je vrij, dan neem je alles even terug, kom je in balans en schiet je raak."),
         ("Altijd", "Elk moment een schot", "Je kunt op ieder moment van de wedstrijd tot een schot komen, juist ook als de spanning het hoogst is."),
-        ("Basis", "Balvaardig", "Tijgers zijn van jongs af met een bal bezig. Je kunt ermee jongleren. Hoe beter je balgevoel, hoe meer opties je hebt."),
-        ("Stilstaande bal", "Vrije ballen en strafworpen", "Ongeveer 30% van de doelpunten van een tijger komt uit vrije ballen en strafworpen. Die punten liggen voor het oprapen."),
+        ("Basis", "Balvaardig", "Spitsen zijn van jongs af met een bal bezig. Je kunt ermee jongleren. Hoe beter je balgevoel, hoe meer opties je hebt."),
+        ("Stilstaande bal", "Vrije ballen en strafworpen", "Ongeveer 30% van de doelpunten van een spits komt uit vrije ballen en strafworpen. Die punten liggen voor het oprapen."),
     ],
     mind_intro="Dit deel maakt het grootste verschil. Lengte heb je niet in de hand, je mindset wel.",
     mind=[
@@ -229,126 +231,126 @@ ROLES["tijger"] = dict(
            ("Beweging", "Snel, wendbaar, explosief"), ("Ogen en handen", "Uitstekende oog-handcoördinatie, kan goed diepte zien")],
     callout=GROW + ": snelheid, explosiviteit, je schot en je balgevoel.",
     watch=[
-        ("Tunnelvisie", "Tijgers kijken vooral naar voren, naar de korf. Wat er naast ze gebeurt, zien ze minder.",
+        ("Tunnelvisie", "Spitsen kijken vooral naar voren, naar de korf. Wat er naast ze gebeurt, zien ze minder.",
          "kijk voor je schot één keer opzij. Staat een teamgenoot vrijer?"),
-        ("Weinig oog voor de rest", "Veel tijgers letten weinig op de kansen van de Panter, de Wolf of de Beer. Een tijger gaat ook niet snel dubbelen om een ander vrij te spelen.",
-         "een assist telt ook. Een tijger die af en toe aangeeft, is moeilijker te verdedigen."),
-        ("Hoge eisen aan je team", "Een tijger verwacht veel van teamgenoten en wil dat ze hem of haar begrijpen.",
+        ("Weinig oog voor de rest", "Veel spitsen letten weinig op de kansen van de schaduwspits, de verbinder of de rebounder. Een spits gaat ook niet snel dubbelen om een ander vrij te spelen.",
+         "een assist telt ook. Een spits die af en toe aangeeft, is moeilijker te verdedigen."),
+        ("Hoge eisen aan je team", "Een spits verwacht veel van teamgenoten en wil dat ze hem of haar begrijpen.",
          "praat met je aangevers over wanneer jij de bal wilt. Dat werkt beter dan boos kijken na een slechte pass."),
     ],
-    duo=('<div><span class="eyebrow">Je beste maatje</span><h2>De Wolf</h2><p>De Wolf is de beste helper van de tijger. '
-         'Een Wolf voelt aan waar je staat en op welk moment je de bal moet krijgen. Daardoor werken jullie snel en slim samen. '
-         '<a href="wolf.html">Lees het profiel van de Wolf</a>.</p></div>'
+    duo=('<div><span class="eyebrow">Je beste maatje</span><h2>De verbinder</h2><p>De verbinder is de beste helper van de spits. '
+         'Een verbinder voelt aan waar je staat en op welk moment je de bal moet krijgen. Daardoor werken jullie snel en slim samen. '
+         '<a href="wolf.html">Lees het profiel van de verbinder</a>.</p></div>'
          '<div><span class="eyebrow">Geen jongensrol</span><span class="big">74</span><p>doelpunten in 14 wedstrijden, gemaakt door '
-         'de enige vrouwelijke tijger in de Nederlandse competitie die 20–30% scoorde. Tijgers waren toen nog vooral mannen. '
-         'De schrijver van het profiel vond dat jammer: er waren te weinig vrouwelijke tijgers. Meiden, deze rol is ook voor jullie.</p></div>'),
+         'de enige vrouwelijke spits in de Nederlandse competitie die 20–30% scoorde. Spitsen waren toen nog vooral mannen. '
+         'De schrijver van het profiel vond dat jammer: er waren te weinig vrouwelijke spitsen. Meiden, deze rol is ook voor jullie.</p></div>'),
     check=["Als het spannend wordt, wil ik de bal.", "Na een misser denk ik meteen: volgende.",
            "Ik schiet liever één keer te veel dan één keer te weinig.", "Een duel ga ik niet uit de weg.",
            "Schieten is het leukste deel van de training.", "Ik zie snel waar mijn verdediger zwak is.",
            "Sta ik vrij, dan twijfel ik niet.", "Ik kan snel wisselen van tempo en richting."],
-    verdicts=("Je kracht zit waarschijnlijk ergens anders. Kijk ook eens bij de Panter, de Wolf of de Beer.",
-              "Er zit een tijger in je. Werk aan je schot en je lef, en kijk wat er gebeurt.",
-              "Tijger-alarm. Vraag je trainer eens of deze rol bij je past."),
+    verdicts=("Je kracht zit waarschijnlijk ergens anders. Kijk ook eens bij de schaduwspits, de verbinder of de rebounder.",
+              "Er zit een spits in je. Werk aan je schot en je lef, en kijk wat er gebeurt.",
+              "Spits-alarm. Vraag je trainer eens of deze rol bij je past."),
     sources=[("Profiel van Tijger en de uitwerking van de rol van Tijger", "https://korfballadvisor.blogspot.com/2011/06/profiel-van-tijger-en-de-uitwerking-van.html", "2011")],
 )
 
 ROLES["panter"] = dict(
-    name="Panter",
-    meta="Het korfbalprofiel van de Panter, herschreven voor spelers van 14 tot 19 jaar.",
+    name="Schaduwspits",
+    h1css=".hero h1 { font-size: clamp(44px, 11.5vw, 120px); }",
+    meta="Het korfbalprofiel van de schaduwspits, herschreven voor spelers van 14 tot 19 jaar.",
     tokens=(dict(band="#2A2342", **{"on-band": "#F2EEFF"}, deco="#D7F05A", acc="#6247C9", fill="#6B4FD0",
                  **{"on-fill": "#FFFFFF"}, soft="#E8E3F7"),
             dict(band="#271F40", **{"on-band": "#F2EEFF"}, deco="#D7F05A", acc="#B7A5FF", fill="#A891FF",
                  **{"on-fill": "#14201A"}, soft="#2A2442")),
-    deco=('<g transform="rotate(-8 300 190)"><ellipse class="d" cx="250" cy="190" rx="46" ry="19"/>'
-          '<ellipse class="b" cx="250" cy="190" rx="5" ry="17"/><ellipse class="d" cx="360" cy="190" rx="46" ry="19"/>'
-          '<ellipse class="b" cx="360" cy="190" rx="5" ry="17"/></g>'),
-    lead="De schaduwspits. De Panter speelt vlak naast of achter de Tijger en slaat toe zodra de verdediging even naar de Tijger kijkt.",
-    stats_h2="Een panter in één wedstrijd",
-    stats=[("10–18", "schoten per wedstrijd", "Minder dan de Tijger"), ("20–30%", "daarvan gaat erin", "Net zo raak als de Tijger"),
-           ("2e", "tempo in de aanval", "De Tijger neemt het initiatief, jij volgt direct"),
+    deco=('<circle class="d" cx="320" cy="222" r="92" opacity=".25"/><circle class="s" cx="284" cy="184" r="88"/>'),
+    lead="Je speelt vlak naast of achter de spits en slaat toe zodra de verdediging even naar de spits kijkt.",
+    stats_h2="Een schaduwspits in één wedstrijd",
+    stats=[("10–18", "schoten per wedstrijd", "Minder dan de spits"), ("20–30%", "daarvan gaat erin", "Ongeveer even raak als de spits"),
+           ("2e", "tempo in de aanval", "De spits neemt het initiatief, jij volgt direct"),
            ("6–8 m", "van de paal", "Daar begin je meestal je actie")],
-    feature=('<div><h3>Zo komt een panter vrij</h3><p>Een panter krijgt minder kansen dan een tijger. Het geheim is geduld: '
+    feature=('<div><h3>Zo komt een schaduwspits vrij</h3><p>Een schaduwspits krijgt minder kansen dan een spits. Het geheim is geduld: '
              'je wacht tot je moment komt, en dan sta je meteen klaar.</p></div>'
-             '<ol class="seq"><li><b>De Tijger gaat het duel aan</b><span>De verdediging let op de Tijger.</span></li>'
-             '<li><b>Jij beweegt in de schaduw</b><span>Naast de Tijger of op de lijn Tijger–paal, zo dat jouw Guard de bal niet goed ziet.</span></li>'
+             '<ol class="seq"><li><b>De spits gaat het duel aan</b><span>De verdediging let op de spits.</span></li>'
+             '<li><b>Jij beweegt in de schaduw</b><span>Naast de spits of op de lijn spits–paal, zo dat jouw Guard de bal niet goed ziet.</span></li>'
              '<li><b>Je kans komt</b><span>Je staat in balans, met je hoofd en je lijf, en maakt hem af.</span></li></ol>'),
     skills=[
-        ("Timing", "Spelen in het tweede tempo", "De Tijger neemt het initiatief en trekt de aandacht. Jij bent altijd klaar om het over te nemen."),
-        ("Positie", "Naast of achter de Tijger", "Je beweegt direct naast de Tijger (dubbelpass, korte lijn) of op de lijn tussen Tijger en paal (dubbelpass, lange lijn)."),
-        ("Kijken", "Split vision", "Je houdt oogcontact met de Tijger en houdt tegelijk je eigen verdediger in de gaten."),
+        ("Timing", "Spelen in het tweede tempo", "De spits neemt het initiatief en trekt de aandacht. Jij bent altijd klaar om het over te nemen."),
+        ("Positie", "Naast of achter de spits", "Je beweegt direct naast de spits (dubbelpass, korte lijn) of op de lijn tussen spits en paal (dubbelpass, lange lijn)."),
+        ("Kijken", "Split vision", "Je houdt oogcontact met de spits en houdt tegelijk je eigen verdediger in de gaten."),
         ("Bewegen", "Altijd in beweging", "Je zoekt plekken waar je Guard de bal niet of maar half kan zien."),
-        ("Passen", "Een goede passer", "Met een lange pass verander je de richting van de aanval en geef je de assist aan Tijger, Wolf of Beer. Je helpt de Wolf ook de bal rond te spelen."),
-        ("Rouleren", "Wisselen van rol", "Een panter kan de rol van Tijger en van Wolf overnemen. Daardoor weet de verdediging niet waar het gevaar vandaan komt."),
+        ("Passen", "Een goede passer", "Met een lange pass verander je de richting van de aanval en geef je de assist aan de spits, de verbinder of de rebounder. Je helpt de verbinder ook de bal rond te spelen."),
+        ("Rouleren", "Wisselen van rol", "Een schaduwspits kan de rol van spits en van verbinder overnemen. Daardoor weet de verdediging niet waar het gevaar vandaan komt."),
     ],
-    mind_intro="Geduld is je superkracht. Je krijgt minder kansen dan de Tijger, dus elke kans telt.",
+    mind_intro="Geduld is je superkracht. Je krijgt minder kansen dan de spits, dus elke kans telt.",
     mind=[
         (None, "Scoringsdrift", "Je wilt scoren en blijft werken aan je schot."),
         (None, "Passie", "Je houdt van wedstrijden spelen en van trainen. Je bent een harde werker."),
         (None, "Strijdlust", "Je bent strijdlustig en veerkrachtig. Een tegenslag houdt je niet tegen."),
         (None, "Weten wie je bent", "Je kent je rol, je sterke punten en ook wat je nog niet goed kunt."),
         (None, "Geduld", "Je kunt omgaan met druk en je kunt wachten op het juiste moment."),
-        (None, "Teamspeler", "Je speelt voor de doelen van het team en je let goed op de Tijger en de Wolf."),
+        (None, "Teamspeler", "Je speelt voor de doelen van het team en je let goed op de spits en de verbinder."),
     ],
     ruler=([("sprong spelers", 3.00, 3.30, "l"), ("sprong speelsters", 2.70, 2.85, "r"),
             ("staand spelers", 2.45, 2.55, "l"), ("staand speelsters", 2.25, 2.40, "r"),
             ("lengte spelers", 1.80, 2.00, "l"), ("lengte speelsters", 1.72, 1.85, "r")],
-           "Schaal van 0 tot 3,50 meter met lengte en reikhoogte van spelers en speelsters in de rol van Panter, korf op 3,50 m"),
+           "Schaal van 0 tot 3,50 meter met lengte en reikhoogte van spelers en speelsters in de rol van schaduwspits, korf op 3,50 m"),
     facts=[("Lengte", "spelers 1,80–2,00 m<br>speelsters 1,72–1,85 m"),
            ("Reikhoogte staand", "spelers 2,45–2,55 m<br>speelsters 2,25–2,40 m"),
            ("Reikhoogte sprong", "spelers 3,00–3,30 m<br>speelsters 2,70–2,85 m"),
            ("Beweging", "Explosief in korte bewegingen met richtingsveranderingen, snel en wendbaar"),
            ("Ogen en handen", "Uitstekende oog-handcoördinatie")],
     callout=GROW + ": korte explosieve acties, snel van richting veranderen, je pass en je schot. In de meetlat staan spelers links van de paal en speelsters rechts.",
-    duo=('<div><span class="eyebrow">Waarom een panter?</span><h2>Geen vak vol tijgers</h2><p>Met alleen tijgers in de aanval worden '
-         'spelers rivalen in plaats van maatjes. Een panter is minder sterk in het duel met de Guard dan een tijger, maar profiteert '
-         'juist van de druk die de tijger zet. <a href="index.html">Lees het profiel van de Tijger</a>.</p></div>'
+    duo=('<div><span class="eyebrow">Waarom een schaduwspits?</span><h2>Geen vak vol spitsen</h2><p>Met alleen spitsen in de aanval worden '
+         'spelers rivalen in plaats van maatjes. Een schaduwspits is minder sterk in het duel met de Guard dan een spits, maar profiteert '
+         'juist van de druk die de spits zet. <a href="index.html">Lees het profiel van de spits</a>.</p></div>'
          '<div><span class="eyebrow">Voor iedereen</span><h2>Spelers én speelsters</h2><p>Jorrit Bergsma en Marijke van den Berg werden '
-         'in 2009 genoemd als hele goede panters. Het profiel geeft ook aparte maten voor speelsters. De Panter is dus een rol voor jongens en meiden.</p></div>'),
+         'in 2009 genoemd als hele goede schaduwspitsen. Het profiel geeft ook aparte maten voor speelsters. Schaduwspits is dus een rol voor jongens en meiden.</p></div>'),
     check=["Ik kan geduldig wachten op mijn kans.", "Als ik een kans krijg, sta ik meteen klaar.",
            "Ik geef net zo graag een goede pass als dat ik scoor.", "Ik zie tegelijk de bal en mijn verdediger.",
            "Ik vind het niet erg dat een ander vaker schiet dan ik.", "Ik blijf bewegen, ook zonder bal.",
            "Ik kan snel stoppen en van richting veranderen.", "Ik vind het leuk om van rol te wisselen."],
-    verdicts=("Je kracht zit waarschijnlijk ergens anders. Kijk ook eens bij de Tijger, de Wolf of de Beer.",
-              "Er zit een panter in je. Train je timing en je pass, en kijk wat er gebeurt.",
-              "Panter-alarm. Vraag je trainer eens of deze rol bij je past."),
+    verdicts=("Je kracht zit waarschijnlijk ergens anders. Kijk ook eens bij de spits, de verbinder of de rebounder.",
+              "Er zit een schaduwspits in je. Train je timing en je pass, en kijk wat er gebeurt.",
+              "Schaduwspits-alarm. Vraag je trainer eens of deze rol bij je past."),
     sources=[("Profiel van de topspeler in de rol van Panter", "https://korfballadvisor.blogspot.com/2009/10/zij-vormen-samen-de-zogenaamde-action.html", "2009"),
              ("The Panther in the Line-up", "https://korfballadvisor.blogspot.com/2009/03/panther-in-line-up.html", "2009")],
 )
 
 ROLES["wolf"] = dict(
-    name="Wolf",
-    meta="Het korfbalprofiel van de Wolf, herschreven voor spelers van 14 tot 19 jaar.",
+    name="Verbinder",
+    h1css=".hero h1 { font-size: clamp(56px, 14vw, 140px); }",
+    meta="Het korfbalprofiel van de verbinder, herschreven voor spelers van 14 tot 19 jaar.",
     tokens=(dict(band="#9DBEDF", **{"on-band": "#14201A"}, deco="#F5F7F1", acc="#2F6496", fill="#3D74A8",
                  **{"on-fill": "#FFFFFF"}, soft="#DDE8F3"),
             dict(band="#6F94BA", **{"on-band": "#0F1612"}, deco="#E9EEF4", acc="#9CC3EA", fill="#7FAEDB",
                  **{"on-fill": "#14201A"}, soft="#1C2A38")),
-    deco=('<circle class="d" cx="300" cy="175" r="110"/><circle class="b" cx="262" cy="140" r="18" opacity=".25"/>'
-          '<circle class="b" cx="335" cy="215" r="26" opacity=".2"/><circle class="b" cx="320" cy="120" r="9" opacity=".25"/>'),
-    lead="De aangever. De Wolf heeft de meest sociale rol in de aanval: jij zorgt dat de Tijger en de Panter kunnen scoren.",
-    stats_h2="Een wolf in één wedstrijd",
+    deco=('<polyline class="s" points="200,60 330,140 236,246 352,322 288,400"/><circle class="d" cx="200" cy="60" r="16"/>'
+          '<circle class="d" cx="330" cy="140" r="16"/><circle class="d" cx="236" cy="246" r="16"/><circle class="d" cx="352" cy="322" r="16"/>'),
+    lead="De meest sociale rol in de aanval. Jij houdt de bal aan de gang en zorgt dat de spits en de schaduwspits kunnen scoren.",
+    stats_h2="Een verbinder in één wedstrijd",
     stats=[("5–10", "schoten per wedstrijd", None), ("15–30%", "daarvan gaat erin", None),
            ("4–6 m", "rond de korf", "Daar sta je na de opbouw"),
-           ("10+ m", "strakke pass", "Zo ver geeft een goede wolf een bal strak aan")],
-    feature=('<div><h3>Een aanval door de ogen van de wolf</h3><p>In korfbal heb je 25 seconden om te schieten. '
-             'In die tijd heeft de wolf twee taken.</p></div>'
+           ("10+ m", "strakke pass", "Zo ver geeft een goede verbinder een bal strak aan")],
+    feature=('<div><h3>Een aanval door de ogen van de verbinder</h3><p>In korfbal heb je 25 seconden om te schieten. '
+             'In die tijd heeft de verbinder twee taken.</p></div>'
              '<div><div class="clock-bar" role="img" aria-label="Schotklok van 25 seconden: eerste 9 seconden transporteur, daarna aangever"><i></i><i></i></div>'
              '<div class="clock-scale" aria-hidden="true"><span>25 s</span><span><span>±16 s</span><span>0 s</span></span></div>'
              '<div class="clock-text"><div><b>Transporteur</b><span>Je laat de bal door het hele vak gaan, terwijl de opstelling van 4-0 naar 3-1 en 2-2 gaat.</span></div>'
-             '<div><b>Aangever</b><span>Rond 16 seconden op de klok ga je naar de aangeefpositie, net voor de korfzone. Vandaar voed je de Tijger, daarna de Panter.</span></div></div></div>'),
+             '<div><b>Aangever</b><span>Rond 16 seconden op de klok ga je naar de aangeefpositie, net voor de korfzone. Vandaar voed je de spits, daarna de schaduwspits.</span></div></div></div>'),
     skills=[
-        ("Kerntaak", "Aangeven", "Je belangrijkste taak is de Tijger en de Panter voeden. Je leest waar en hoe de Tijger vrijkomt, en daarna de Panter."),
+        ("Kerntaak", "Aangeven", "Je belangrijkste taak is de spits en de schaduwspits voeden. Je leest waar en hoe de spits vrijkomt, en daarna de schaduwspits."),
         ("Opbouw", "Transporteur", "In de opbouw laat je de bal door het hele vak gaan, van voor naar achter en van links naar rechts. Zo komen je vakgenoten op hun plek."),
-        ("Route", "Naar de aangeefpositie", "Je komt vanaf de achterlijn over de lijn paal–Tijger, snijdend langs het blok, tot net voor de korfzone."),
+        ("Route", "Naar de aangeefpositie", "Je komt vanaf de achterlijn over de lijn paal–spits, snijdend langs het blok, tot net voor de korfzone."),
         ("Techniek", "Van hoog naar hoog", "Richting en tempo van de bal zijn belangrijk. Je pass gaat van hoog naar hoog, zodat de schutter meteen kan schieten."),
-        ("Lezen", "Twee dingen tegelijk", "Je leest Tijger en Panter tegelijk en coacht ze: waar en wanneer komt de bal."),
-        ("Trucje", "De valse wolf", "Komt jouw Guard voorverdedigen om de bal te zien? Dan word je zelf schutter, of speel je de Beer vrij."),
+        ("Lezen", "Twee dingen tegelijk", "Je leest de spits en de schaduwspits tegelijk en coacht ze: waar en wanneer komt de bal."),
+        ("Trucje", "De valse verbinder", "Komt jouw Guard voorverdedigen om de bal te zien? Dan word je zelf schutter, of speel je de rebounder vrij."),
     ],
-    mind_intro="Belangrijk: je helpt de Tijger en de Panter het best als je zelf ook kunt scoren.",
+    mind_intro="Belangrijk: je helpt de spits en de schaduwspits het best als je zelf ook kunt scoren.",
     mind=[
         (None, "Strijdlust", "Je houdt van het duel en bent strijdlustig."),
         (None, "Winnaarsmentaliteit", "Door je houding geef je je vakgenoten vertrouwen."),
         (None, "Onvermoeibaar", "Je stopt nooit en geeft niet op."),
-        (None, "Rust", "Tijger en Panter moeten onder druk scoren. Jij blijft rustig en beheerst, en dat helpt hen."),
+        (None, "Rust", "De spits en de schaduwspits moeten onder druk scoren. Jij blijft rustig en beheerst, en dat helpt hen."),
         (None, "Dienstbaar", "Je speelt voor het vak en het team, en je inspireert anderen door steeds weer te helpen."),
         (None, "Slim en flexibel", "Je leest wat de voorverdediger van plan is en profiteert daarvan rond de korf."),
     ],
@@ -357,43 +359,43 @@ ROLES["wolf"] = dict(
     facts=[("Lengte", "1,72–1,80 m"), ("Reikhoogte staand", "2,25–2,35 m"), ("Reikhoogte sprong", "2,66–2,80 m"),
            ("Beweging", "Goede loper met een grote actieradius, snel van richting"),
            ("Handen", "Scoort met twee handen, en eenhandig met links én rechts")],
-    callout="Een wolf hoeft niet lang te zijn. Topwolven varieerden van 1,70 m (Jet Brandsma) tot 1,82 m (Kim Cocu). Train vooral je pass, je overzicht en je schot dicht bij de korf.",
-    duo=('<div><span class="eyebrow">Je maatjes</span><h2>Tijger, Panter en Beer</h2><p>Jij voelt het beste moment van de Tijger en de Panter aan. '
-         'Rond de korf werk je samen met de Beer om de beste aangeefpositie te krijgen. '
-         '<a href="index.html">Tijger</a> · <a href="panter.html">Panter</a> · <a href="beer.html">Beer</a></p></div>'
-         '<div><span class="eyebrow">Wie speelt wolf?</span><h2>Meestal een speelster</h2><p>In het Nederlands team was de wolf meestal een vrouw. '
-         'Een goede wolf kan ook rouleren met de Panter. Een enkeling met veel lengte kan zelfs als Beer spelen.</p></div>'),
+    callout="Een verbinder hoeft niet lang te zijn. Topverbinders varieerden van 1,70 m (Jet Brandsma) tot 1,82 m (Kim Cocu). Train vooral je pass, je overzicht en je schot dicht bij de korf.",
+    duo=('<div><span class="eyebrow">Je maatjes</span><h2>Spits, schaduwspits en rebounder</h2><p>Jij voelt het beste moment van de spits en de schaduwspits aan. '
+         'Rond de korf werk je samen met de rebounder om de beste aangeefpositie te krijgen. '
+         '<a href="index.html">Spits</a> · <a href="panter.html">Schaduwspits</a> · <a href="beer.html">Rebounder</a></p></div>'
+         '<div><span class="eyebrow">Wie speelt verbinder?</span><h2>Meestal een speelster</h2><p>In het Nederlands team was de verbinder meestal een vrouw. '
+         'Een goede verbinder kan ook rouleren met de schaduwspits. Een enkeling met veel lengte kan zelfs als rebounder spelen.</p></div>'),
     check=["Ik geef liever een goede assist dan dat ik zelf schiet.", "Ik zie snel wie er vrij gaat komen.",
            "Ik blijf rustig als anderen gestrest zijn.", "Ik praat en coach veel in het veld.",
            "Ik loop de hele wedstrijd door.", "Ik geef strakke, harde passes.",
            "Ik kan zelf ook scoren dicht bij de korf.", "Ik voel goed aan wat mijn teamgenoten nodig hebben."],
-    verdicts=("Je kracht zit waarschijnlijk ergens anders. Kijk ook eens bij de Tijger, de Panter of de Beer.",
-              "Er zit een wolf in je. Train je pass en je overzicht, en kijk wat er gebeurt.",
-              "Wolf-alarm. Vraag je trainer eens of deze rol bij je past."),
+    verdicts=("Je kracht zit waarschijnlijk ergens anders. Kijk ook eens bij de spits, de schaduwspits of de rebounder.",
+              "Er zit een verbinder in je. Train je pass en je overzicht, en kijk wat er gebeurt.",
+              "Verbinder-alarm. Vraag je trainer eens of deze rol bij je past."),
     sources=[("Profiel van de topspeler in de rol van Wolf", "https://korfballadvisor.blogspot.com/2009/10/profiel-van-de-topspeler-in-de-rol-van_22.html", "2009"),
              ("Rol: De Wolf", "https://korfballadvisor.blogspot.com/2009/09/rol-de-wolf.html", "2009")],
 )
 
 ROLES["beer"] = dict(
-    name="Beer",
-    meta="Het korfbalprofiel van de Beer, herschreven voor spelers van 14 tot 19 jaar.",
+    name="Rebounder",
+    h1css=".hero h1 { font-size: clamp(56px, 14vw, 140px); }",
+    meta="Het korfbalprofiel van de rebounder, herschreven voor spelers van 14 tot 19 jaar.",
     tokens=(dict(band="#7A4E26", **{"on-band": "#FFF4E8"}, deco="#4E3015", acc="#8A5A2B", fill="#8A5A2B",
                  **{"on-fill": "#FFFFFF"}, soft="#F1E4D6"),
             dict(band="#6B4421", **{"on-band": "#FFF4E8"}, deco="#3E2610", acc="#D9A46B", fill="#D9A46B",
                  **{"on-fill": "#14201A"}, soft="#33251A")),
-    deco=('<polygon class="d" points="200,30 226,26 290,372 276,376"/><polygon class="d" points="262,22 288,18 352,364 338,368"/>'
-          '<polygon class="d" points="324,30 350,26 414,372 400,376"/>'),
-    lead="De rebounder. De Beer staat onder de korf, vangt de missers en geeft het vak een nieuwe kans.",
-    stats_h2="Een beer in één wedstrijd",
+    deco=('<path class="s" d="M120,400 Q236,-10 326,250"/><path class="s" d="M326,250 Q370,130 414,250"/><circle class="d" cx="326" cy="250" r="20"/>'),
+    lead="De rebounder staat onder de korf, vangt de missers en geeft het vak een nieuwe kans.",
+    stats_h2="Een rebounder in één wedstrijd",
     stats=[("4–12", "schoten per wedstrijd", None), ("30–50%", "daarvan gaat erin", "De hoogste trefkans van alle rollen"),
-           ("70–80%", "van de aanvalsrebounds", "wint een top-beer"),
+           ("70–80%", "van de aanvalsrebounds", "wint een top-rebounder"),
            ("Zone", "rond de paal", "Je werkt in de korfzone of net daarbuiten")],
-    feature=('<div><h3>Minder schoten, meer raak</h3><p>Van de vier rollen schiet de beer het minst, maar wel het vaakst raak. '
+    feature=('<div><h3>Minder schoten, meer raak</h3><p>Van de vier rollen schiet de rebounder het minst, maar wel het vaakst raak. '
              'Je schiet van dichtbij, in de korfzone.</p></div><div class="charts">'
              + range_chart("Schoten per wedstrijd", "", 30, 10,
-                           [("Tijger", 20, 30), ("Panter", 10, 18), ("Wolf", 5, 10), ("Beer", 4, 12)], "Beer")
+                           [("Spits", 20, 30), ("Schaduwspits", 10, 18), ("Verbinder", 5, 10), ("Rebounder", 4, 12)], "Rebounder")
              + range_chart("Trefkans", "%", 60, 10,
-                           [("Tijger", 20, 30), ("Panter", 20, 30), ("Wolf", 15, 30), ("Beer", 30, 50)], "Beer")
+                           [("Spits", 20, 30), ("Schaduwspits", 20, 30), ("Verbinder", 15, 30), ("Rebounder", 30, 50)], "Rebounder")
              + '</div>'),
     skills=[
         ("Plek", "De korfzone", "Je werkt in de zone rond de paal of net daarbuiten."),
@@ -401,9 +403,9 @@ ROLES["beer"] = dict(
         ("Twee dingen tegelijk", "Lezen en uitblokken", "Je leest waar de bal gaat vallen en blokt tegelijk je verdediger uit."),
         ("Positie", "Je plek houden", "Je leest het spel. Zo houd je je positie vast of verbeter je die tijdens de aanval."),
         ("Scoren", "Handig rond de korf", "Je scoort dichtbij met allerlei technieken, met één en met twee handen."),
-        ("Samenwerken", "Met de Wolf", "Rond de korf speel je met de Wolf. Komt de Guard van de Wolf voorverdedigen, dan kan de Wolf jou vrijspelen."),
+        ("Samenwerken", "Met de verbinder", "Rond de korf speel je met de verbinder. Komt de Guard van de verbinder voorverdedigen, dan kan de verbinder jou vrijspelen."),
     ],
-    mind_intro="Een beer geeft het vak houvast. Je staat er, wat er ook gebeurt.",
+    mind_intro="Een rebounder geeft het vak houvast. Je staat er, wat er ook gebeurt.",
     mind=[
         (None, "Strijdlust", "Je houdt van het duel en bent strijdlustig."),
         (None, "Winnaarsmentaliteit", "Door je houding en je plek in het vak geef je je vakgenoten vertrouwen."),
@@ -420,16 +422,16 @@ ROLES["beer"] = dict(
     callout=GROW + ": positie kiezen, uitblokken, de timing van je sprong en scoren met beide handen.",
     duo=('<div><span class="eyebrow">Waarom het telt</span><h2>Elke rebound is een nieuwe kans</h2><p>Een gemist schot is pas verloren als '
          'de verdediging de bal pakt. Elke rebound die jij wint, is een nieuwe aanval voor je vak.</p></div>'
-         '<div><span class="eyebrow">Je maatje</span><h2>De Wolf</h2><p>Rond de korf spelen de wolf en de beer met elkaar. '
-         'Samen zoeken jullie de beste aangeefpositie, en soms speelt de wolf jou vrij. '
-         '<a href="wolf.html">Lees het profiel van de Wolf</a>.</p></div>'),
+         '<div><span class="eyebrow">Je maatje</span><h2>De verbinder</h2><p>Rond de korf spelen de verbinder en de rebounder met elkaar. '
+         'Samen zoeken jullie de beste aangeefpositie, en soms speelt de verbinder jou vrij. '
+         '<a href="wolf.html">Lees het profiel van de verbinder</a>.</p></div>'),
     check=["Ik sta graag onder de korf, ook als het druk is.", "Ik zie vroeg waar een schot gaat vallen.",
            "Ik laat me niet makkelijk wegduwen.", "Ik scoor graag van dichtbij.",
            "Een rebound winnen voelt voor mij als een doelpunt.", "Ik kan mijn verdediger uitblokken en tegelijk de bal volgen.",
            "Ik coach mijn vakgenoten.", "Ik geef nooit op, ook niet bij een achterstand."],
-    verdicts=("Je kracht zit waarschijnlijk ergens anders. Kijk ook eens bij de Tijger, de Panter of de Wolf.",
-              "Er zit een beer in je. Train je uitblokken en je timing, en kijk wat er gebeurt.",
-              "Beer-alarm. Vraag je trainer eens of deze rol bij je past."),
+    verdicts=("Je kracht zit waarschijnlijk ergens anders. Kijk ook eens bij de spits, de schaduwspits of de verbinder.",
+              "Er zit een rebounder in je. Train je uitblokken en je timing, en kijk wat er gebeurt.",
+              "Rebounder-alarm. Vraag je trainer eens of deze rol bij je past."),
     sources=[("Profiel van de topspeler in de rol van Beer", "https://korfballadvisor.blogspot.com/2009/10/profiel-van-de-topspeler-in-de-rol-van.html", "2009"),
              ("Profile of the Top Player: Bear", "https://korfballadvisor.blogspot.com/2009/10/profile-of-top-player-bear.html", "2009")],
 )

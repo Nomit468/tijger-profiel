@@ -42,6 +42,7 @@ a:focus-visible, input:focus-visible + .box { outline: 3px solid var(--fill); ou
 .deco { position: absolute; top: 0; right: 0; height: 100%; width: min(46%, 420px); }
 .deco .d { fill: var(--deco); }
 .deco .b { fill: var(--band); }
+.deco .s { fill: none; stroke: var(--deco); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 600px) { .deco { width: 52%; opacity: .5; } }
 
 .roles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
@@ -100,13 +101,13 @@ section:last-of-type { border-bottom: 0; }
 @media (max-width: 680px) { .charts { grid-template-columns: minmax(0, 1fr); } }
 .rc { display: grid; gap: 10px; min-width: 0; }
 .rc h4 { font-size: 15px; font-weight: 800; }
-.rc-row { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) 4.6em; gap: 10px; align-items: center; font-size: 14px; }
+.rc-row { display: grid; grid-template-columns: 6.8em minmax(0, 1fr) 4.6em; gap: 10px; align-items: center; font-size: 14px; }
 .rc-row.me { font-weight: 800; }
 .rc-track { position: relative; height: 16px; background-image: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px var(--step)); border-right: 1px solid var(--line); }
 .rc-bar { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; background: var(--muted); opacity: .45; }
 .rc-row.me .rc-bar { background: var(--fill); opacity: 1; }
 .rc-val { font-variant-numeric: tabular-nums; text-align: right; }
-.rc-axis { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) 4.6em; gap: 10px; font-size: 14px; color: var(--muted); }
+.rc-axis { display: grid; grid-template-columns: 6.8em minmax(0, 1fr) 4.6em; gap: 10px; font-size: 14px; color: var(--muted); }
 .rc-axis div { position: relative; height: 1.2em; }
 .rc-axis div span { font-size: 12px; position: absolute; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
 
